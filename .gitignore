@@ -3,5 +3,6 @@ deals-*.csv
 __pycache__/
 .pytest_cache/
 .venv/
-state.json
-state.tmp
+/state.json
+/state.tmp
+data/state.tmp
