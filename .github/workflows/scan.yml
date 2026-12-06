@@ -1,0 +1,54 @@
+name: Scan eBay
+
+on:
+  schedule:
+    # Three runs a day (times are UTC): about 8 AM, 2 PM and 8 PM US Eastern.
+    - cron: "0 13 * * *"
+    - cron: "0 19 * * *"
+    - cron: "0 1 * * *"
+  workflow_dispatch: {}  # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: write  # lets the run save state.json and deals back to the repo
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Scan
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          TZ: America/New_York
+        run: |
+          python -m arbitrage -v \
+            --budget 1500 \
+            --state data/state.json \
+            --history data/deals_history.csv \
+            --report data/LATEST.md \
+            --out data/last_run.csv
+
+      - name: Save results to the repo
+        if: always()
+        run: |
+          git config user.name "ebay-scanner"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Scan results $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase --autostash
+          git push

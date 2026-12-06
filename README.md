@@ -77,3 +77,16 @@ store level; set `FEE_RATE` to match yours.
 ```bash
 pip install pytest && pytest
 ```
+
+## Run on a schedule (GitHub Actions)
+
+`.github/workflows/scan.yml` runs the scanner three times a day on GitHub's servers, so your
+computer doesn't need to be on. After each run it commits the results to `data/`:
+`LATEST.md` (this run's deals as a table with links), `deals_history.csv` (every deal found)
+and `state.json` (what it has learned).
+
+One-time setup: in the repo on GitHub, go to **Settings > Secrets and variables > Actions >
+New repository secret** and add `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`. To run it right away,
+open **Actions > Scan eBay > Run workflow**. To change the times, edit the `cron` lines (UTC).
+
+Before running locally after a scheduled run, `git pull` so you get the latest `data/`.

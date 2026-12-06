@@ -32,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pages", type=int, default=1, help="Pages of 200 newest listings per search")
     p.add_argument("--min-margin", type=float, help="Override MIN_MARGIN, e.g. 0.3")
     p.add_argument("--out", type=Path, help="CSV output path (default: deals-<time>.csv)")
+    p.add_argument("--history", type=Path, help="CSV that collects every deal ever found (new ones appended)")
+    p.add_argument("--report", type=Path, help="Markdown page listing this run's deals")
     p.add_argument("-v", "--verbose", action="store_true")
     a = p.parse_args(argv)
 
@@ -106,4 +108,49 @@ def main(argv: list[str] | None = None) -> int:
         flag = f" (check: {d.risk})" if d.risk else ""
         print(f"  ${d.profit:>7.2f} profit  {d.margin:5.0%}  buy ${d.buy_cost:.2f} -> sell ~${d.resale_value:.2f}"
               f"  [{d.comps_used} {d.comp_source} comps]  {d.title[:70]}{flag}\n      {d.url}")
+    if a.history:
+        new = append_history(a.history, rows)
+        print(f"{new} new deals added to {a.history}")
+    if a.report:
+        write_report(a.report, rows, scanner.skipped, client.calls)
     return 0
+
+
+def append_history(path: Path, rows) -> int:
+    """Append deals not already in the history file; returns how many were new."""
+    seen: set[str] = set()
+    if path.exists():
+        with path.open(newline="") as f:
+            seen = {r["item_id"] for r in csv.DictReader(f)}
+    fresh = [d for d in rows if d.item_id not in seen]
+    if not fresh:
+        return 0
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_header = not path.exists()
+    fields = ["found_at"] + [f.name for f in dataclasses.fields(fresh[0])]
+    with path.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        if write_header:
+            w.writeheader()
+        stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
+        for d in fresh:
+            w.writerow({"found_at": stamp, **dataclasses.asdict(d)})
+    return len(fresh)
+
+
+def write_report(path: Path, rows, skipped: dict[str, int], calls: int) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
+    lines = [f"# Latest deals ({stamp})", "",
+             f"{len(rows)} deals, {calls} API calls. Full history: `deals_history.csv`.", ""]
+    if rows:
+        lines += ["| Profit | Margin | Buy | Resell ~ | Comps | Item | Check |",
+                  "|---:|---:|---:|---:|---:|---|---|"]
+        for d in rows:
+            title = d.title.replace("|", "/")[:80]
+            lines.append(f"| ${d.profit:.2f} | {d.margin:.0%} | ${d.buy_cost:.2f} | ${d.resale_value:.2f} | "
+                         f"{d.comps_used} {d.comp_source} | [{title}]({d.url}) | {d.risk} |")
+    if skipped:
+        lines += ["", "Skipped: " + ", ".join(f"{n} {r}" for r, n in
+                                             sorted(skipped.items(), key=lambda x: -x[1]))]
+    path.write_text("\n".join(lines) + "\n")
