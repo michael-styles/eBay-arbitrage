@@ -6,7 +6,7 @@ import re
 from typing import Any, Iterator
 
 from .config import Settings
-from .ebay import EbayClient
+from .ebay import EbayClient, QuotaExceeded
 from .valuation import (
     Deal, MarketValue, comp_query, evaluate, is_accessory, is_excluded, is_hyped, market_value,
     model_tokens, passes_seller_check, same_model, shipping_cost, total_price,
@@ -23,10 +23,11 @@ class Scanner:
         self.skipped: dict[str, int] = {}
         self.budget: int | None = None  # stop once the client has made this many API calls
         self.last_listings: list[dict[str, Any]] = []
+        self.quota_hit = False  # set when eBay's daily limit is reached; the run should stop
         self.spelling_fix: tuple[str, str] | None = None  # (typo, correct) while scanning a misspelling
 
     def out_of_budget(self) -> bool:
-        return self.budget is not None and self.c.calls >= self.budget
+        return self.quota_hit or (self.budget is not None and self.c.calls >= self.budget)
 
     def _skip(self, reason: str) -> None:
         self.skipped[reason] = self.skipped.get(reason, 0) + 1
@@ -118,9 +119,18 @@ class Scanner:
             deal.risk = (deal.risk + "; " if deal.risk else "") + f"only {deal.comps_used} comps"
         return None
 
-    def scan(self, q: str | None = None, category_ids: str | None = None, min_price: float = 10,
+    def scan(self, *args, **kwargs) -> list[Deal]:
+        """Scan one search or category; on eBay's quota limit, return the deals found so far."""
+        self._partial: list[Deal] = []
+        try:
+            return self._scan(*args, **kwargs)
+        except QuotaExceeded:
+            self.quota_hit = True
+            return sorted(self._partial, key=lambda d: d.profit, reverse=True)
+
+    def _scan(self, q: str | None = None, category_ids: str | None = None, min_price: float = 10,
              max_price: float = 500, pages: int = 1) -> list[Deal]:
-        deals: list[Deal] = []
+        deals: list[Deal] = self._partial
         seen = 0
         self.last_listings = []
         for item in self.candidates(q, category_ids, min_price, max_price, pages):

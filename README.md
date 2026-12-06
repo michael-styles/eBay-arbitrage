@@ -57,7 +57,9 @@ python -m arbitrage -c 139971 --pages 3   # one category id, 600 newest listings
 python -m arbitrage --min-margin 0.4 -v
 ```
 
-`--budget` stops the run after that many API calls (default 1,500). eBay's Browse API allows
+`--budget` stops the run after that many API calls (default 1,500). At the start of each run the
+scanner asks eBay how many calls are left today and shrinks the run to fit. If eBay still says
+"too many requests", it stops, saves the deals and learning so far, and exits cleanly. eBay's Browse API allows
 5,000 calls a day by default, so about three default runs a day fit. Running it every few hours
 catches new listings before other buyers do.
 

@@ -132,3 +132,24 @@ def test_one_of_a_kind_items_skipped():
 def test_wide_comps_valued_at_low_end():
     mv = market_value([100, 120, 150, 200, 260, 300, 340, 400], "sold", wide_spread=0.5)
     assert mv.basis == "low end" and mv.value < 200
+
+
+def test_quota_stops_scan_and_keeps_deals():
+    from arbitrage.ebay import QuotaExceeded
+
+    comps = [item(p, iid=f"c{i}") for i, p in enumerate([220, 230, 225, 240, 235, 228] * 3)]
+
+    class Quota(FakeClient):
+        n = 0
+
+        def search_active(self, *a, **k):
+            if k.get("sort") is None:
+                self.n += 1
+                if self.n > 1:
+                    raise QuotaExceeded()
+            return super().search_active(*a, **k)
+
+    listings = [item(60, iid="first"), item(61, iid="second", title="Bose QC45 Headphones")]
+    sc = Scanner(Quota(listings, comps), S())
+    assert [d.item_id for d in sc.scan(q="x")] == ["first"]
+    assert sc.quota_hit and sc.out_of_budget()

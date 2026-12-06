@@ -13,6 +13,10 @@ BASE_SCOPE = "https://api.ebay.com/oauth/api_scope"
 INSIGHTS_SCOPE = "https://api.ebay.com/oauth/api_scope/buy.marketplace.insights"
 
 
+class QuotaExceeded(Exception):
+    """eBay answered 429: the app's daily call limit is used up (or calls are coming too fast)."""
+
+
 class EbayClient:
     def __init__(self, settings: Settings, session: requests.Session | None = None):
         self.s = settings
@@ -46,10 +50,18 @@ class EbayClient:
         if self.s.buyer_zip:
             # Lets eBay return calculated shipping costs to your address.
             headers["X-EBAY-C-ENDUSERCTX"] = f"contextualLocation=country%3DUS%2Czip%3D{self.s.buyer_zip}"
+        throttled = 0
         for attempt in range(4):
             self.calls += 1
             resp = self.http.get(f"{self.s.api_base}{path}", headers=headers, params=params, timeout=30)
-            if resp.status_code == 429 or resp.status_code >= 500:
+            if resp.status_code == 429:
+                # One short retry in case it was a burst; a second 429 means the quota is gone.
+                throttled += 1
+                if throttled >= 2:
+                    raise QuotaExceeded("eBay says too many requests (daily call limit reached)")
+                time.sleep(3)
+                continue
+            if resp.status_code >= 500:
                 time.sleep(2 ** attempt)
                 continue
             return resp
@@ -103,6 +115,26 @@ class EbayClient:
         resp.raise_for_status()
         self.insights_available = True
         return resp.json().get("itemSales", [])
+
+    # ---- Analytics API: how many calls are left today ---------------------
+    def browse_calls_remaining(self) -> tuple[int, str] | None:
+        """(remaining, reset time) for the Browse API's daily quota, or None if unavailable."""
+        try:
+            resp = self._get("/developer/analytics/v1_beta/rate_limit/",
+                             {"api_context": "buy", "api_name": "browse"})
+            if resp.status_code != 200:
+                return None
+            best: tuple[int, str] | None = None
+            for api in resp.json().get("rateLimits", []):
+                for res in api.get("resources", []):
+                    for rate in res.get("rates", []):
+                        if "remaining" in rate and (best is None or rate["remaining"] < best[0]):
+                            best = (int(rate["remaining"]), rate.get("reset", ""))
+            return best
+        except (requests.RequestException, ValueError, QuotaExceeded):
+            return None
+        finally:
+            self.calls -= 1  # the Analytics call doesn't count against the Browse quota
 
     # ---- Taxonomy API -----------------------------------------------------
     def category_tree(self) -> dict[str, Any]:

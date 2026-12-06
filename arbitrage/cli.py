@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import discovery
 from .config import load_settings
-from .ebay import EbayClient
+from .ebay import EbayClient, QuotaExceeded
 from .scanner import Scanner
 
 
@@ -45,6 +45,14 @@ def main(argv: list[str] | None = None) -> int:
     client = EbayClient(s)
     scanner = Scanner(client, s)
     scanner.budget = a.budget
+    left = client.browse_calls_remaining()
+    if left is not None:
+        remaining, reset = left
+        print(f"eBay Browse calls left today: {remaining} (resets {reset})", file=sys.stderr)
+        if remaining < 50:
+            print("Not enough calls left today to scan; try again after the reset.", file=sys.stderr)
+            return 0
+        scanner.budget = min(a.budget, remaining - 25)  # keep a small reserve
     deals = {}
 
     def run(label, q=None, cat=None):
@@ -57,6 +65,9 @@ def main(argv: list[str] | None = None) -> int:
             return None
         for d in found:
             deals[d.item_id] = d
+        if scanner.quota_hit:
+            print("eBay's daily call limit is reached. Stopping and saving what was found so far.",
+                  file=sys.stderr)
         return found
 
     manual = a.query or (a.seeds and [l.strip() for l in a.seeds.read_text().splitlines()
@@ -68,10 +79,15 @@ def main(argv: list[str] | None = None) -> int:
             run(q or f"category {a.category}", q=q, cat=a.category)
     else:
         state = discovery.load_state(a.state)
-        discovery.refresh_categories(client, state)
+        try:
+            discovery.refresh_categories(client, state)
+        except QuotaExceeded:
+            print("eBay's daily call limit is reached; try again after it resets.", file=sys.stderr)
+            return 0
         for t in discovery.plan(state, a.targets):
             if scanner.out_of_budget():
-                print("API call budget reached; stopping.", file=sys.stderr)
+                if not scanner.quota_hit:
+                    print("API call budget for this run reached; stopping.", file=sys.stderr)
                 break
             if t.kind == "category":
                 found = run(t.label, cat=t.value)
@@ -81,7 +97,8 @@ def main(argv: list[str] | None = None) -> int:
                 scanner.spelling_fix = None
             else:
                 found = run(t.label, q=t.value)
-            if found is not None:
+            # A target cut off by the quota with nothing found wasn't really scanned; don't score it.
+            if found is not None and (found or not scanner.quota_hit):
                 discovery.record(state, t, found)
                 discovery.learn_popular(state, scanner.last_listings)
             discovery.save_state(a.state, state)
