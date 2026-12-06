@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .config import load_settings
 from .ebay import EbayClient
-from .scanner import Scanner, is_suspicious
+from .scanner import Scanner
 
 DEFAULT_SEEDS = Path(__file__).resolve().parent.parent / "seeds.txt"
 
@@ -60,15 +60,17 @@ def main(argv: list[str] | None = None) -> int:
     rows = sorted(deals.values(), key=lambda d: d.profit, reverse=True)
     out = a.out or Path(f"deals-{datetime.now():%Y%m%d-%H%M}.csv")
     with out.open("w", newline="") as f:
-        fields = [f.name for f in dataclasses.fields(rows[0])] + ["suspicious"] if rows else ["item_id"]
+        fields = [f.name for f in dataclasses.fields(rows[0])] if rows else ["item_id"]
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         for d in rows:
-            w.writerow({**dataclasses.asdict(d), "suspicious": is_suspicious(d)})
+            w.writerow(dataclasses.asdict(d))
 
     print(f"\n{len(rows)} deals at {s.min_margin:.0%}+ margin -> {out}")
+    if scanner.skipped:
+        print("Skipped: " + ", ".join(f"{n} {r}" for r, n in sorted(scanner.skipped.items(), key=lambda x: -x[1])))
     for d in rows[:20]:
-        flag = " (check: may be a mismatch)" if is_suspicious(d) else ""
+        flag = f" (check: {d.risk})" if d.risk else ""
         print(f"  ${d.profit:>7.2f} profit  {d.margin:5.0%}  buy ${d.buy_cost:.2f} -> sell ~${d.resale_value:.2f}"
               f"  [{d.comps_used} {d.comp_source} comps]  {d.title[:70]}{flag}\n      {d.url}")
     return 0

@@ -7,8 +7,8 @@ from typing import Any, Iterator
 from .config import Settings
 from .ebay import EbayClient
 from .valuation import (
-    Deal, MarketValue, comp_query, evaluate, is_excluded, market_value,
-    passes_seller_check, shipping_cost, total_price,
+    Deal, MarketValue, comp_query, evaluate, is_accessory, is_excluded, is_hyped, market_value,
+    model_tokens, passes_seller_check, same_model, shipping_cost, total_price,
 )
 
 log = logging.getLogger(__name__)
@@ -19,6 +19,10 @@ class Scanner:
         self.c = client
         self.s = settings
         self._cache: dict[tuple[str, str], MarketValue | None] = {}
+        self.skipped: dict[str, int] = {}
+
+    def _skip(self, reason: str) -> None:
+        self.skipped[reason] = self.skipped.get(reason, 0) + 1
 
     def candidates(self, q: str | None, category_ids: str | None, min_price: float, max_price: float,
                    pages: int) -> Iterator[dict[str, Any]]:
@@ -35,18 +39,32 @@ class Scanner:
             if len(items) < 200:
                 break
 
-    def value_of(self, item: dict[str, Any]) -> MarketValue | None:
+    def _comp_ok(self, item: dict[str, Any], comp: dict[str, Any], query: str | None) -> bool:
+        title = comp.get("title", "")
+        return (comp.get("itemId") != item.get("itemId")
+                and not is_excluded(title, self.s.excluded_terms)
+                and not is_accessory(title, query, self.s.accessory_terms)
+                and same_model(item.get("title", ""), title))
+
+    def value_of(self, item: dict[str, Any], query: str | None = None) -> MarketValue | None:
         epid = item.get("epid")
-        query = comp_query(item.get("title", ""))
+        title = item.get("title", "")
+        cq = comp_query(title)
+        # Put model numbers first so the comp search finds the same model, not the whole family.
+        models = sorted(model_tokens(title))
+        if models:
+            cq = " ".join(models[:2] + [w for w in cq.split() if w not in models])[:100]
         cond = item.get("conditionId", "")
-        key = (epid or query, cond)
+        key = (epid or cq, cond)
         if key in self._cache:
             return self._cache[key]
 
         mv: MarketValue | None = None
-        sold = self.c.search_sold(q=None if epid else query, epid=epid)
+        sold = self.c.search_sold(q=None if epid else cq, epid=epid)
         if sold:
-            same = [x for x in sold if not cond or x.get("conditionId") == cond] or sold
+            same = [x for x in sold if self._comp_ok(item, x, query)]
+            same_cond = [x for x in same if not cond or x.get("conditionId") == cond]
+            same = same_cond if len(same_cond) >= self.s.min_comps else same
             prices = [total_price(x) for x in same]
             if len(prices) >= self.s.min_comps:
                 mv = market_value(prices, "sold")
@@ -55,39 +73,59 @@ class Scanner:
             filters = ["buyingOptions:{FIXED_PRICE}", "priceCurrency:USD"]
             if cond:
                 filters.append(f"conditionIds:{{{cond}}}")
-            comps = self.c.search_active(q=None if epid else query, epid=epid, filters=filters, limit=100)
-            comps = [x for x in comps
-                     if x.get("itemId") != item.get("itemId")
-                     and not is_excluded(x.get("title", ""), self.s.excluded_terms)]
-            prices = [total_price(x) for x in comps]
+            comps = self.c.search_active(q=None if epid else cq, epid=epid, filters=filters, limit=100)
+            prices = [total_price(x) for x in comps if self._comp_ok(item, x, query)]
             if len(prices) >= self.s.min_comps:
                 mv = market_value(prices, "active", discount=self.s.active_comp_discount)
 
         self._cache[key] = mv
         return mv
 
+    def check_risk(self, item: dict[str, Any], deal: Deal) -> str | None:
+        """Return a reason to drop the deal, or set deal.risk for ones worth a closer look."""
+        ratio = deal.buy_cost / deal.resale_value if deal.resale_value else 1
+        if is_hyped(deal.title, self.s.hyped_terms):
+            score = (item.get("seller") or {}).get("feedbackScore")
+            if ratio < self.s.hyped_min_price_ratio:
+                return "likely fake (hyped brand far below market)"
+            if score is not None and int(score) < self.s.hyped_min_seller_feedback_score:
+                return "likely fake (hyped brand, new seller)"
+            deal.risk = "hyped brand: check authenticity"
+        if ratio < 0.25:
+            return "likely mismatch (under 25% of value)"
+        if deal.comps_used < self.s.thin_comps:
+            deal.risk = (deal.risk + "; " if deal.risk else "") + f"only {deal.comps_used} comps"
+        return None
+
     def scan(self, q: str | None = None, category_ids: str | None = None, min_price: float = 10,
-             max_price: float = 500, pages: int = 1, max_spread: float = 0.6) -> list[Deal]:
+             max_price: float = 500, pages: int = 1) -> list[Deal]:
         deals: list[Deal] = []
         seen = 0
         for item in self.candidates(q, category_ids, min_price, max_price, pages):
             seen += 1
             title = item.get("title", "")
-            if is_excluded(title, self.s.excluded_terms) or not passes_seller_check(item, self.s):
-                continue
+            if is_excluded(title, self.s.excluded_terms):
+                self._skip("excluded wording"); continue
+            if is_accessory(title, q, self.s.accessory_terms):
+                self._skip("part or accessory"); continue
+            if not passes_seller_check(item, self.s):
+                self._skip("low seller feedback"); continue
             if shipping_cost(item) is None:
-                continue  # calculated shipping: true cost unknown
-            mv = self.value_of(item)
-            if mv is None or mv.spread > max_spread:
-                continue
+                self._skip("calculated shipping"); continue
+            mv = self.value_of(item, q)
+            if mv is None:
+                self._skip("too few matching comps"); continue
+            if mv.spread > self.s.max_comp_spread:
+                self._skip("comps too inconsistent"); continue
             deal = evaluate(item, mv, self.s)
-            if deal.margin >= self.s.min_margin:
-                deals.append(deal)
-                log.info("DEAL %.0f%% %s", deal.margin * 100, title)
+            deal.required_margin = self.s.min_margin + (
+                self.s.thin_comps_extra_margin if mv.comps_used < self.s.thin_comps else 0)
+            if deal.margin < deal.required_margin:
+                continue
+            reason = self.check_risk(item, deal)
+            if reason:
+                self._skip(reason); log.info("SKIP %s: %s", reason, title); continue
+            deals.append(deal)
+            log.info("DEAL %.0f%% %s", deal.margin * 100, title)
         log.info("checked %d listings, %d deals", seen, len(deals))
         return sorted(deals, key=lambda d: d.profit, reverse=True)
-
-
-def is_suspicious(deal: Deal) -> bool:
-    """A buy price under 25% of value is more often a wrong match than a steal."""
-    return deal.buy_cost < 0.25 * deal.resale_value

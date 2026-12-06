@@ -7,10 +7,10 @@ def S(**kw):
     return Settings(client_id="x", client_secret="y", **kw)
 
 
-def item(price, ship=0.0, title="Sony WH-1000XM4 Headphones", cond="3000", iid="1", fb="99.5"):
+def item(price, ship=0.0, title="Sony WH-1000XM4 Headphones", cond="3000", iid="1", fb="99.5", score=500):
     return {"itemId": iid, "title": title, "price": {"value": str(price)}, "conditionId": cond,
             "shippingOptions": [{"shippingCost": {"value": str(ship)}}],
-            "seller": {"username": "s", "feedbackPercentage": fb}, "itemWebUrl": "u"}
+            "seller": {"username": "s", "feedbackPercentage": fb, "feedbackScore": score}, "itemWebUrl": "u"}
 
 
 def test_total_price_includes_shipping():
@@ -53,7 +53,7 @@ class FakeClient:
 
 
 def test_scanner_flags_only_good_deals():
-    comps = [item(p, 0, iid=f"c{i}") for i, p in enumerate([220, 230, 225, 240, 235, 228])]
+    comps = [item(p, 0, iid=f"c{i}") for i, p in enumerate([220, 230, 225, 240, 235, 228] * 3)]
     listings = [
         item(90, 5, iid="cheap"),                       # deal
         item(200, 0, iid="fair"),                       # no margin
@@ -62,3 +62,43 @@ def test_scanner_flags_only_good_deals():
     ]
     deals = Scanner(FakeClient(listings, comps), S()).scan(q="sony")
     assert [d.item_id for d in deals] == ["cheap"]
+
+
+def run(listings, comps, q="x", **settings):
+    return [d.item_id for d in Scanner(FakeClient(listings, comps), S(**settings)).scan(q=q)]
+
+
+def test_accessories_dropped_and_comps_model_matched():
+    from arbitrage.valuation import is_accessory
+    terms = S().accessory_terms
+    assert is_accessory("2Pin For GTX1650 1650S VENTUS XS Graphics Card Cooling Fan 75mm", "graphics card", terms)
+    assert is_accessory("NEW Battery for Dyson Cyclone V10 SV12 25.2V 5000mAh", "dyson", terms)
+    assert not is_accessory("Sigma 85mm f/1.4 EX DG HSM Lens for Canon EF", "canon lens", terms)
+    assert not is_accessory("Apple Watch Series 9 45mm Aluminum Case with Sport Band", "apple watch", terms)
+    # Searching for the accessory itself is allowed.
+    assert not is_accessory("Milwaukee M18 Battery 5.0Ah", "milwaukee battery", terms)
+
+
+def test_comps_of_other_models_ignored():
+    # Only 3 comps share the WH-1000XM4 model; the XM5 ones must not count.
+    comps = [item(p, iid=f"a{i}") for i, p in enumerate([220, 225, 230])]
+    comps += [item(350, iid=f"b{i}", title="Sony WH-1000XM5 Headphones") for i in range(10)]
+    assert run([item(90, 5, iid="cheap")], comps) == []
+
+
+def test_thin_comps_need_extra_margin():
+    comps = [item(200, iid=f"c{i}") for i in range(10)]  # 10 comps: needs 40%
+    # margin = (200 - 27.6 - 10 - 95) / 200 = 33.7%: enough normally, not with thin comps
+    assert run([item(95, iid="m")], comps) == []
+    assert run([item(70, iid="m")], comps) == ["m"]
+
+
+def test_hyped_items_far_below_market_dropped():
+    t = "Travis Scott x Air Jordan 1 Low OG SP Black Phantom DM7866-001"
+    comps = [item(p, title=t, iid=f"c{i}") for i, p in enumerate([1000, 1050, 1100, 1080] * 5)]
+    assert run([item(239, title=t, iid="fake")], comps, q="jordan sneakers") == []
+    # At 20% target margin a $500 buy (about 52% of the $954 value) is still too cheap to trust...
+    assert run([item(500, title=t, iid="fake")], comps, q="jordan sneakers", min_margin=0.2) == []
+    # ...but $560 (59%) passes, unless the seller is brand new.
+    assert run([item(560, title=t, iid="ok")], comps, q="jordan sneakers", min_margin=0.2) == ["ok"]
+    assert run([item(560, title=t, iid="new", score=3)], comps, q="jordan sneakers", min_margin=0.2) == []

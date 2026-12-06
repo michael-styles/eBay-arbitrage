@@ -36,15 +36,40 @@ class Settings:
     # Active listings are asking prices, not sale prices; discount them to be conservative.
     active_comp_discount: float = 0.90
     min_margin: float = 0.30
-    min_comps: int = 5
+    min_comps: int = 8
+    # With fewer than this many comps, require extra margin on top of min_margin.
+    thin_comps: int = 15
+    thin_comps_extra_margin: float = 0.10
+    max_comp_spread: float = 0.5
     min_seller_feedback_pct: float = 97.0
     excluded_terms: list[str] = field(default_factory=lambda: [
         "for parts", "parts only", "not working", "broken", "as is", "as-is",
         "box only", "empty box", "case only", "read description", "please read",
         "replica", "reproduction", "fake", "custom", "lot of", "bundle",
         "untested", "cracked", "damaged", "locked", "icloud", "blacklisted",
-        "manual only", "no power", "repair",
+        "manual only", "no power", "repair", "fungus", "haze", "as found",
+        "see description", "read full", "see photos", "unauthorized", "inspired",
+        "1:1", "ua ", "unbranded",
     ])
+    # Parts and accessories: excluded unless the search itself asks for them.
+    accessory_terms: list[str] = field(default_factory=lambda: [
+        "fan", "fans", "battery", "batteries", "charger", "charging cable", "cable", "adapter",
+        "case", "cover", "skin", "screen protector", "strap", "band", "mount", "filter", "filters",
+        "remote", "housing", "shell", "insole", "insoles", "laces", "keychain", "sticker", "decal",
+        "dock", "pouch", "sleeve", "bracket", "heatsink", "power supply", "cord", "attachment",
+        "nozzle", "ear tips", "ear pads", "earpads", "cushions", "dust bag", "lens cap",
+        "replacement part", "parts",
+    ])
+    # Brands where a price far below market usually means a fake.
+    hyped_terms: list[str] = field(default_factory=lambda: [
+        "jordan", "yeezy", "travis scott", "off-white", "off white", "dunk", "supreme",
+        "rolex", "omega", "cartier", "louis vuitton", "gucci", "chanel", "hermes", "prada",
+        "dior", "balenciaga", "moncler", "canada goose", "airpods", "beats", "pokemon",
+        "psa", "ray-ban", "oakley", "stone island", "bape", "chrome hearts",
+    ])
+    # A hyped item priced under this share of market value is dropped as a likely fake.
+    hyped_min_price_ratio: float = 0.55
+    hyped_min_seller_feedback_score: int = 100
 
     @property
     def api_base(self) -> str:
@@ -69,6 +94,9 @@ def load_settings() -> Settings:
         outbound_shipping=_f("OUTBOUND_SHIPPING", 10.0),
         active_comp_discount=_f("ACTIVE_COMP_DISCOUNT", 0.90),
         min_margin=_f("MIN_MARGIN", 0.30),
-        min_comps=int(_f("MIN_COMPS", 5)),
+        min_comps=int(_f("MIN_COMPS", 8)),
+        thin_comps=int(_f("THIN_COMPS", 15)),
+        thin_comps_extra_margin=_f("THIN_COMPS_EXTRA_MARGIN", 0.10),
+        max_comp_spread=_f("MAX_COMP_SPREAD", 0.5),
         min_seller_feedback_pct=_f("MIN_SELLER_FEEDBACK_PCT", 97.0),
     )

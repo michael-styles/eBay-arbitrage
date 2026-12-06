@@ -49,6 +49,70 @@ def is_excluded(title: str, terms: Iterable[str]) -> bool:
     return any(term in t for term in terms)
 
 
+def _has_word(text: str, term: str) -> bool:
+    return re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", text) is not None
+
+
+FOR_WORDS = re.compile(r"\b(for|fits|fit for|to fit)\b")
+ALWAYS_ACCESSORY = re.compile(r"\b(compatible|replacement|replaces|aftermarket|generic)\b")
+# An accessory word right after these is something included with the item, not the item itself.
+INCLUDED_PREFIX = re.compile(r"(w/|with|\+|&|and|incl\.?|includes?|including|in|original|oem)$")
+
+
+def is_accessory(title: str, query: str | None, terms: Iterable[str]) -> bool:
+    """True when the listing looks like a part or accessory rather than the item searched for."""
+    t = title.lower()
+    q = (query or "").lower()
+    if ALWAYS_ACCESSORY.search(t) and not ALWAYS_ACCESSORY.search(q):
+        return True
+    # "Battery for Dyson V10" when searching "dyson": the searched item only shows up after "for".
+    qwords = [w for w in re.findall(r"[a-z0-9]+", q) if len(w) > 1]
+    m = FOR_WORDS.search(t)
+    if m and qwords:
+        before, after = t[: m.start()], t[m.end():]
+        if not any(_has_word(before, w) for w in qwords) and any(_has_word(after, w) for w in qwords):
+            return True
+    # The product noun usually comes early ("Apple Watch Band ..."); later mentions are often
+    # part of the item ("... Aluminum Case with Sport Band"), so only the first words count.
+    head = " ".join(re.findall(r"\S+", t)[:5])
+    for term in terms:
+        if term in q:
+            continue
+        for hit in re.finditer(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", head):
+            if not INCLUDED_PREFIX.search(head[: hit.start()].rstrip()):
+                return True
+    return False
+
+
+def model_tokens(title: str) -> set[str]:
+    """Model numbers, SKUs and specs: tokens that mix letters and digits, or long digit runs.
+
+    e.g. DM7866-001, gtx1650, 85mm, f/1.4, v10, 408452-400, 75192.
+    """
+    toks = re.findall(r"[a-z0-9][a-z0-9\-\./]*[a-z0-9]|[a-z0-9]", title.lower())
+    out = set()
+    for tok in toks:
+        has_digit = any(c.isdigit() for c in tok)
+        has_alpha = any(c.isalpha() for c in tok)
+        if has_digit and (has_alpha or len(tok) >= 4 or "-" in tok):
+            out.add(tok)
+    return out
+
+
+def same_model(candidate_title: str, comp_title: str) -> bool:
+    """Comp must contain the candidate's model/SKU tokens (most of them, when there are many)."""
+    need = model_tokens(candidate_title)
+    if not need:
+        return True
+    have = model_tokens(comp_title) | set(re.findall(r"[a-z0-9\-\./]+", comp_title.lower()))
+    return len(need & have) >= min(len(need), 2)
+
+
+def is_hyped(title: str, terms: Iterable[str]) -> bool:
+    t = title.lower()
+    return any(_has_word(t, term) for term in terms)
+
+
 def trimmed_prices(prices: list[float]) -> list[float]:
     """Drop IQR outliers so a few junk or luxury listings don't skew the value."""
     prices = sorted(p for p in prices if p > 0)
@@ -100,6 +164,8 @@ class Deal:
     comp_spread: float
     seller: str
     seller_feedback_pct: float | None
+    required_margin: float = 0.0
+    risk: str = ""  # why to double-check this one, if anything
 
 
 def evaluate(item: dict[str, Any], mv: MarketValue, s: Settings) -> Deal:

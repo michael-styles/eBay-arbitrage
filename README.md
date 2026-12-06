@@ -10,10 +10,18 @@ fees and shipping. Default target: 30%+ margin.
 2. **Estimate resale value**: uses recent *sold* prices from the Marketplace Insights API if your
    keys have access (eBay grants it on request). Otherwise uses the median of comparable active
    listings in the same condition, minus 10% because asking prices run above sale prices.
-   Outliers are trimmed, and items with fewer than 5 comps or very inconsistent comps are skipped.
+   Comps must share the listing's model numbers or SKU (e.g. `DM7866-001`, `GTX1650`, `85mm`)
+   and can't be parts or accessories. Outliers are trimmed. Items with fewer than 8 matching comps,
+   or very inconsistent comps, are skipped.
 3. **Work out profit**: `resale - (resale x 13.6% + $0.40) - $10 outbound shipping - (buy price + buy shipping)`.
-4. **Filter**: keeps listings with `profit / resale >= 30%`, skipping "for parts", "box only",
-   replicas, low-feedback sellers (<97%) and calculated shipping.
+4. **Filter**: keeps listings with `profit / resale >= 30%` (40% when there are fewer than 15
+   comps), skipping:
+   - "for parts", "box only", "read description", replicas, low-feedback sellers (<97%) and calculated shipping
+   - parts and accessories (battery, fan, case, charger, "battery for Dyson", "compatible", "replacement"...)
+     unless your search term asks for them
+   - hyped brands (Jordan, Yeezy, Rolex, AirPods...) priced under 55% of market or sold by
+     sellers with under 100 feedback, as likely fakes
+   - anything under 25% of market value, as a likely wrong match
 
 Margin here is profit as a share of the resale price. The CSV also has `roi` (profit / buy cost).
 
@@ -36,8 +44,8 @@ python -m arbitrage -c 139971 --pages 3   # a category id, 600 newest listings
 python -m arbitrage --min-margin 0.4 -v
 ```
 
-Results print to the screen and save to `deals-<time>.csv`. Rows marked `suspicious` are priced
-under 25% of value, which usually means a wrong match (an accessory or part), so check them first.
+Results print to the screen and save to `deals-<time>.csv`, with a count of what was skipped and
+why. The `risk` column notes deals worth a closer look (hyped brand, few comps).
 
 ## Tuning
 
