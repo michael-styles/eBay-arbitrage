@@ -34,6 +34,7 @@ jobs:
           EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
           EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
           BUYER_ZIP: ${{ secrets.BUYER_ZIP }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TZ: America/New_York
         run: |
           python -m arbitrage -v \
@@ -41,7 +42,8 @@ jobs:
             --state data/state.json \
             --history data/deals_history.csv \
             --report data/LATEST.md \
-            --out data/last_run.csv
+            --out data/last_run.csv \
+            --notify
 
       - name: Save results to the repo
         if: always()

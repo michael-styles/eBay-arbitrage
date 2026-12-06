@@ -9,7 +9,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from . import discovery
+from . import discovery, notify
 from .config import load_settings
 from .ebay import EbayClient, QuotaExceeded
 from .scanner import Scanner
@@ -34,6 +34,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, help="CSV output path (default: deals-<time>.csv)")
     p.add_argument("--history", type=Path, help="CSV that collects every deal ever found (new ones appended)")
     p.add_argument("--report", type=Path, help="Markdown page listing this run's deals")
+    p.add_argument("--notify", action="store_true",
+                   help="Push new deals to your phone via ntfy (needs NTFY_TOPIC; best with --history)")
     p.add_argument("-v", "--verbose", action="store_true")
     a = p.parse_args(argv)
 
@@ -125,23 +127,28 @@ def main(argv: list[str] | None = None) -> int:
         flag = f" (check: {d.risk})" if d.risk else ""
         print(f"  ${d.profit:>7.2f} profit  {d.margin:5.0%}  buy ${d.buy_cost:.2f} -> sell ~${d.resale_value:.2f}"
               f"  [{d.comps_used} {d.comp_source} comps]  {d.title[:70]}{flag}\n      {d.url}")
+    new_deals = rows
     if a.history:
-        new = append_history(a.history, rows)
-        print(f"{new} new deals added to {a.history}")
+        new_deals = append_history(a.history, rows)
+        print(f"{len(new_deals)} new deals added to {a.history}")
+    if a.notify:
+        sent = notify.send_ntfy(new_deals)
+        print(f"Sent {sent} phone alerts" if sent or not new_deals else
+              "Phone alerts not sent: set NTFY_TOPIC", file=sys.stderr)
     if a.report:
         write_report(a.report, rows, scanner.skipped, client.calls)
     return 0
 
 
-def append_history(path: Path, rows) -> int:
-    """Append deals not already in the history file; returns how many were new."""
+def append_history(path: Path, rows) -> list:
+    """Append deals not already in the history file; returns the new ones."""
     seen: set[str] = set()
     if path.exists():
         with path.open(newline="") as f:
             seen = {r["item_id"] for r in csv.DictReader(f)}
     fresh = [d for d in rows if d.item_id not in seen]
     if not fresh:
-        return 0
+        return []
     path.parent.mkdir(parents=True, exist_ok=True)
     write_header = not path.exists()
     fields = ["found_at"] + [f.name for f in dataclasses.fields(fresh[0])]
@@ -152,7 +159,7 @@ def append_history(path: Path, rows) -> int:
         stamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z")
         for d in fresh:
             w.writerow({"found_at": stamp, **dataclasses.asdict(d)})
-    return len(fresh)
+    return fresh
 
 
 def write_report(path: Path, rows, skipped: dict[str, int], calls: int) -> None:

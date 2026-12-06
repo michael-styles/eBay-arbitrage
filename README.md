@@ -93,4 +93,18 @@ One-time setup: in the repo on GitHub, go to **Settings > Secrets and variables 
 New repository secret** and add `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET` (and optionally `BUYER_ZIP`). To run it right away,
 open **Actions > Scan eBay > Run workflow**. To change the times, edit the `cron` lines (UTC).
 
+### Phone alerts
+
+Each scheduled run pushes new deals (best 5, then a "+N more") to your phone with
+[ntfy](https://ntfy.sh), free and with no account:
+
+1. Install the **ntfy** app (iPhone or Android).
+2. Make up a long, hard-to-guess topic name, e.g. `deals-` plus random letters and numbers. Anyone who
+   knows the name can read the alerts, so treat it like a password.
+3. In the app tap **+** and subscribe to that topic name.
+4. Add it as a repository secret named `NTFY_TOPIC`.
+
+Tapping an alert opens the eBay listing. Locally, `python -m arbitrage --notify` does the same
+when `NTFY_TOPIC` is set in `.env`.
+
 Before running locally after a scheduled run, `git pull` so you get the latest `data/`.
