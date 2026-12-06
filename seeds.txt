@@ -1,0 +1,26 @@
+# One search per line. The scanner checks the newest Buy It Now listings for each.
+# Broad, high-volume resale terms across categories; edit freely.
+nintendo switch
+playstation 5 controller
+airpods pro
+apple watch
+ipad
+canon lens
+nikon lens
+sony camera
+lego set
+pokemon cards
+milwaukee tool
+dewalt
+kitchenaid mixer
+dyson
+bose headphones
+garmin
+north face jacket
+patagonia
+jordan sneakers
+yeti cooler
+vintage pyrex
+graphics card
+mechanical keyboard
+vinyl record

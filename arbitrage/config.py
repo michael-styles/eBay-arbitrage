@@ -1,0 +1,74 @@
+"""Settings, read from environment variables (or a local .env file)."""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+def _load_dotenv(path: Path = Path(".env")) -> None:
+    """Minimal .env loader so the project needs no extra dependency."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def _f(name: str, default: float) -> float:
+    return float(os.environ.get(name, default))
+
+
+@dataclass
+class Settings:
+    client_id: str
+    client_secret: str
+    environment: str = "production"  # or "sandbox"
+    marketplace: str = "EBAY_US"
+    # Fees: eBay final value fee on the total sale (item + shipping charged) plus a per-order fee.
+    final_value_fee_rate: float = 0.136
+    per_order_fee: float = 0.40
+    # What it costs you to ship the item on when you resell it (you offer free shipping).
+    outbound_shipping: float = 10.0
+    # Active listings are asking prices, not sale prices; discount them to be conservative.
+    active_comp_discount: float = 0.90
+    min_margin: float = 0.30
+    min_comps: int = 5
+    min_seller_feedback_pct: float = 97.0
+    excluded_terms: list[str] = field(default_factory=lambda: [
+        "for parts", "parts only", "not working", "broken", "as is", "as-is",
+        "box only", "empty box", "case only", "read description", "please read",
+        "replica", "reproduction", "fake", "custom", "lot of", "bundle",
+        "untested", "cracked", "damaged", "locked", "icloud", "blacklisted",
+        "manual only", "no power", "repair",
+    ])
+
+    @property
+    def api_base(self) -> str:
+        return "https://api.sandbox.ebay.com" if self.environment == "sandbox" else "https://api.ebay.com"
+
+
+def load_settings() -> Settings:
+    _load_dotenv()
+    client_id = os.environ.get("EBAY_CLIENT_ID", "")
+    client_secret = os.environ.get("EBAY_CLIENT_SECRET", "")
+    if not client_id or not client_secret:
+        raise SystemExit(
+            "Missing eBay keys. Copy .env.example to .env and fill in EBAY_CLIENT_ID and EBAY_CLIENT_SECRET."
+        )
+    return Settings(
+        client_id=client_id,
+        client_secret=client_secret,
+        environment=os.environ.get("EBAY_ENV", "production"),
+        marketplace=os.environ.get("EBAY_MARKETPLACE", "EBAY_US"),
+        final_value_fee_rate=_f("FEE_RATE", 0.136),
+        per_order_fee=_f("PER_ORDER_FEE", 0.40),
+        outbound_shipping=_f("OUTBOUND_SHIPPING", 10.0),
+        active_comp_discount=_f("ACTIVE_COMP_DISCOUNT", 0.90),
+        min_margin=_f("MIN_MARGIN", 0.30),
+        min_comps=int(_f("MIN_COMPS", 5)),
+        min_seller_feedback_pct=_f("MIN_SELLER_FEEDBACK_PCT", 97.0),
+    )
