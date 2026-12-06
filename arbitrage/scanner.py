@@ -60,7 +60,11 @@ class Scanner:
         # Put model numbers first so the comp search finds the same model, not the whole family.
         models = sorted(model_tokens(title))
         if models:
-            cq = " ".join(models[:2] + [w for w in cq.split() if w not in models])[:100]
+            # Model numbers plus a few leading words (usually the brand): specific but not so
+            # long that eBay's all-words match finds nothing.
+            cq = " ".join(models[:2] + [w for w in cq.split() if w not in models][:3])[:100]
+        else:
+            cq = comp_query(title, 5)
         if self.spelling_fix:
             typo, correct = self.spelling_fix
             cq = re.sub(rf"\b{re.escape(typo)}\b", correct, cq)
@@ -77,16 +81,20 @@ class Scanner:
             same = same_cond if len(same_cond) >= self.s.min_comps else same
             prices = [total_price(x) for x in same]
             if len(prices) >= self.s.min_comps:
-                mv = market_value(prices, "sold")
+                mv = market_value(prices, "sold", wide_spread=self.s.max_comp_spread)
 
         if mv is None:
             filters = ["buyingOptions:{FIXED_PRICE}", "priceCurrency:USD"]
             if cond:
                 filters.append(f"conditionIds:{{{cond}}}")
-            comps = self.c.search_active(q=None if epid else cq, epid=epid, filters=filters, limit=100)
+            # Same leaf category keeps comps to the same kind of thing.
+            cat = (item.get("leafCategoryIds") or [None])[0]
+            comps = self.c.search_active(q=None if epid else cq, epid=epid, category_ids=cat,
+                                         filters=filters, limit=100)
             prices = [total_price(x) for x in comps if self._comp_ok(item, x, query)]
             if len(prices) >= self.s.min_comps:
-                mv = market_value(prices, "active", discount=self.s.active_comp_discount)
+                mv = market_value(prices, "active", discount=self.s.active_comp_discount,
+                                  wide_spread=self.s.max_comp_spread)
 
         self._cache[key] = mv
         return mv
@@ -98,6 +106,9 @@ class Scanner:
             score = (item.get("seller") or {}).get("feedbackScore")
             if ratio < self.s.hyped_min_price_ratio:
                 return "likely fake (hyped brand far below market)"
+            country = (item.get("itemLocation") or {}).get("country", "")
+            if country in self.s.hyped_risky_countries:
+                return "likely fake (hyped brand shipped from overseas)"
             if score is not None and int(score) < self.s.hyped_min_seller_feedback_score:
                 return "likely fake (hyped brand, new seller)"
             deal.risk = "hyped brand: check authenticity"
@@ -124,14 +135,17 @@ class Scanner:
                 self._skip("part or accessory"); continue
             if not passes_seller_check(item, self.s):
                 self._skip("low seller feedback"); continue
-            if shipping_cost(item) is None:
-                self._skip("calculated shipping"); continue
             mv = self.value_of(item, q)
             if mv is None:
                 self._skip("too few matching comps"); continue
-            if mv.spread > self.s.max_comp_spread:
+            if mv.spread > self.s.wide_comp_limit:
                 self._skip("comps too inconsistent"); continue
             deal = evaluate(item, mv, self.s)
+            notes = []
+            if shipping_cost(item) is None:
+                notes.append(f"shipping estimated at ${self.s.est_inbound_shipping:.0f}")
+            if mv.basis == "low end":
+                notes.append("prices vary, valued at low end")
             deal.required_margin = self.s.min_margin + (
                 self.s.thin_comps_extra_margin if mv.comps_used < self.s.thin_comps else 0)
             if deal.margin < deal.required_margin:
@@ -139,6 +153,7 @@ class Scanner:
             reason = self.check_risk(item, deal)
             if reason:
                 self._skip(reason); log.info("SKIP %s: %s", reason, title); continue
+            deal.risk = "; ".join([r for r in [deal.risk] + notes if r])
             deals.append(deal)
             log.info("DEAL %.0f%% %s", deal.margin * 100, title)
         log.info("checked %d listings, %d deals", seen, len(deals))

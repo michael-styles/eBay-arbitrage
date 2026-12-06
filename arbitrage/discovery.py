@@ -27,6 +27,8 @@ from .valuation import Deal, comp_query, model_tokens
 SKIP_TOP_LEVEL = {
     "Real Estate", "Specialty Services", "Tickets & Experiences", "Gift Cards & Coupons",
     "Everything Else", "Travel", "eBay Motors",
+    # One-of-a-kind items: comps can't value them.
+    "Antiques", "Art",
 }
 # Leaf categories that are parts or accessories; the accessory filter would drop their listings anyway.
 SKIP_LEAF_WORDS = re.compile(

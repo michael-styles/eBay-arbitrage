@@ -131,9 +131,12 @@ class MarketValue:
     comps_used: int
     source: str  # "sold" or "active"
     spread: float  # IQR / median; lower means more consistent comps
+    basis: str = "median"
 
 
-def market_value(prices: list[float], source: str, discount: float = 1.0) -> MarketValue | None:
+def market_value(prices: list[float], source: str, discount: float = 1.0,
+                 wide_spread: float = 99.0) -> MarketValue | None:
+    """Median of the comps; the 25th percentile instead when comps vary more than wide_spread."""
     kept = trimmed_prices(prices)
     if not kept:
         return None
@@ -142,8 +145,12 @@ def market_value(prices: list[float], source: str, discount: float = 1.0) -> Mar
         q = statistics.quantiles(kept, n=4)
         spread = (q[2] - q[0]) / med if med else 1.0
     else:
-        spread = 1.0
-    return MarketValue(value=round(med * discount, 2), comps_used=len(kept), source=source, spread=round(spread, 3))
+        q, spread = None, 1.0
+    value, basis = med, "median"
+    if spread > wide_spread and q:
+        value, basis = q[0], "low end"
+    return MarketValue(value=round(value * discount, 2), comps_used=len(kept), source=source,
+                       spread=round(spread, 3), basis=basis)
 
 
 @dataclass
@@ -169,7 +176,7 @@ class Deal:
 
 
 def evaluate(item: dict[str, Any], mv: MarketValue, s: Settings) -> Deal:
-    buy_cost = total_price(item)
+    buy_cost = total_price(item, default_shipping=s.est_inbound_shipping)
     resale = mv.value
     fees = resale * s.final_value_fee_rate + s.per_order_fee
     profit = resale - fees - s.outbound_shipping - buy_cost

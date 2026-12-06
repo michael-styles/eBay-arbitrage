@@ -20,15 +20,17 @@ fees and shipping. Default target: 30%+ margin.
    keys have access (eBay grants it on request). Otherwise uses the median of comparable active
    listings in the same condition, minus 10% because asking prices run above sale prices.
    Comps must share the listing's model numbers or SKU (e.g. `DM7866-001`, `GTX1650`, `85mm`)
-   and can't be parts or accessories. Outliers are trimmed. Items with fewer than 8 matching comps,
-   or very inconsistent comps, are skipped.
-3. **Work out profit**: `resale - (resale x 13.6% + $0.40) - $10 outbound shipping - (buy price + buy shipping)`.
+   and can't be parts or accessories. Outliers are trimmed. Comps are searched in the same leaf category. Items with fewer than 6 matching comps are
+   skipped. When comp prices vary a lot, the item is valued at the low end (25th percentile)
+   instead of the median; when they vary wildly, it's skipped.
+3. **Work out profit** (calculated shipping is quoted to `BUYER_ZIP` if set, else estimated at $15): `resale - (resale x 13.6% + $0.40) - $10 outbound shipping - (buy price + buy shipping)`.
 4. **Filter**: keeps listings with `profit / resale >= 30%` (40% when there are fewer than 15
    comps), skipping:
-   - "for parts", "box only", "read description", replicas, low-feedback sellers (<97%) and calculated shipping
+   - "for parts", "box only", "read description", replicas and low-feedback sellers (<97%)
+   - antiques, art and handmade one-offs, which comps can't value
    - parts and accessories (battery, fan, case, charger, "battery for Dyson", "compatible", "replacement"...)
      unless your search term asks for them
-   - hyped brands (Jordan, Yeezy, Rolex, AirPods...) priced under 55% of market or sold by
+   - hyped brands and collectibles (Jordan, Rolex, AirPods, Figma, Funko, LEGO...) priced under 45% of market, shipped from China/Hong Kong, or sold by
      sellers with under 100 feedback, as likely fakes
    - anything under 25% of market value, as a likely wrong match
 
@@ -86,7 +88,7 @@ computer doesn't need to be on. After each run it commits the results to `data/`
 and `state.json` (what it has learned).
 
 One-time setup: in the repo on GitHub, go to **Settings > Secrets and variables > Actions >
-New repository secret** and add `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET`. To run it right away,
+New repository secret** and add `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET` (and optionally `BUYER_ZIP`). To run it right away,
 open **Actions > Scan eBay > Run workflow**. To change the times, edit the `cron` lines (UTC).
 
 Before running locally after a scheduled run, `git pull` so you get the latest `data/`.

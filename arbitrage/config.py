@@ -36,11 +36,17 @@ class Settings:
     # Active listings are asking prices, not sale prices; discount them to be conservative.
     active_comp_discount: float = 0.90
     min_margin: float = 0.30
-    min_comps: int = 8
+    min_comps: int = 6
     # With fewer than this many comps, require extra margin on top of min_margin.
     thin_comps: int = 15
     thin_comps_extra_margin: float = 0.10
+    # Comps whose middle half spans more than this share of the median are "wide": the item is
+    # valued at the low end (25th percentile) instead of the median. Above wide_comp_limit, skip.
     max_comp_spread: float = 0.5
+    wide_comp_limit: float = 1.0
+    # Your ZIP code lets eBay quote calculated shipping; otherwise this estimate is used.
+    buyer_zip: str = ""
+    est_inbound_shipping: float = 15.0
     min_seller_feedback_pct: float = 97.0
     excluded_terms: list[str] = field(default_factory=lambda: [
         "for parts", "parts only", "not working", "broken", "as is", "as-is",
@@ -49,7 +55,10 @@ class Settings:
         "untested", "cracked", "damaged", "locked", "icloud", "blacklisted",
         "manual only", "no power", "repair", "fungus", "haze", "as found",
         "see description", "read full", "see photos", "unauthorized", "inspired",
-        "1:1", "ua ", "unbranded",
+        "1:1", "unbranded", "bootleg", "knockoff", "knock off",
+        # One-of-a-kind items: comps don't tell you what they're worth.
+        "antique", "handmade", "hand made", "hand-made", "one of a kind", "ooak", "hand painted",
+        "original painting", "original art", "folk art", "artisan",
     ])
     # Parts and accessories: excluded unless the search itself asks for them.
     accessory_terms: list[str] = field(default_factory=lambda: [
@@ -66,9 +75,15 @@ class Settings:
         "rolex", "omega", "cartier", "louis vuitton", "gucci", "chanel", "hermes", "prada",
         "dior", "balenciaga", "moncler", "canada goose", "airpods", "beats", "pokemon",
         "psa", "ray-ban", "oakley", "stone island", "bape", "chrome hearts",
+        # Collectible figures and toys are heavily bootlegged.
+        "figma", "nendoroid", "hot toys", "figuarts", "s.h.figuarts", "bandai", "banpresto",
+        "good smile", "kotobukiya", "max factory", "megahouse", "funko", "amiibo", "hasbro pulse",
+        "neca", "mezco", "lego", "beyblade", "labubu", "pop mart",
     ])
+    # Sellers in these countries selling hyped items are treated as likely fakes.
+    hyped_risky_countries: list[str] = field(default_factory=lambda: ["CN", "HK"])
     # A hyped item priced under this share of market value is dropped as a likely fake.
-    hyped_min_price_ratio: float = 0.55
+    hyped_min_price_ratio: float = 0.45
     hyped_min_seller_feedback_score: int = 100
 
     @property
@@ -94,7 +109,10 @@ def load_settings() -> Settings:
         outbound_shipping=_f("OUTBOUND_SHIPPING", 10.0),
         active_comp_discount=_f("ACTIVE_COMP_DISCOUNT", 0.90),
         min_margin=_f("MIN_MARGIN", 0.30),
-        min_comps=int(_f("MIN_COMPS", 8)),
+        min_comps=int(_f("MIN_COMPS", 6)),
+        buyer_zip=os.environ.get("BUYER_ZIP", ""),
+        est_inbound_shipping=_f("EST_SHIPPING", 15.0),
+        wide_comp_limit=_f("WIDE_COMP_LIMIT", 1.0),
         thin_comps=int(_f("THIN_COMPS", 15)),
         thin_comps_extra_margin=_f("THIN_COMPS_EXTRA_MARGIN", 0.10),
         max_comp_spread=_f("MAX_COMP_SPREAD", 0.5),

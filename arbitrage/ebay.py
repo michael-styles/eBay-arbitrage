@@ -43,6 +43,9 @@ class EbayClient:
             "Authorization": f"Bearer {self._token(scope)}",
             "X-EBAY-C-MARKETPLACE-ID": self.s.marketplace,
         }
+        if self.s.buyer_zip:
+            # Lets eBay return calculated shipping costs to your address.
+            headers["X-EBAY-C-ENDUSERCTX"] = f"contextualLocation=country%3DUS%2Czip%3D{self.s.buyer_zip}"
         for attempt in range(4):
             self.calls += 1
             resp = self.http.get(f"{self.s.api_base}{path}", headers=headers, params=params, timeout=30)

@@ -97,8 +97,38 @@ def test_hyped_items_far_below_market_dropped():
     t = "Travis Scott x Air Jordan 1 Low OG SP Black Phantom DM7866-001"
     comps = [item(p, title=t, iid=f"c{i}") for i, p in enumerate([1000, 1050, 1100, 1080] * 5)]
     assert run([item(239, title=t, iid="fake")], comps, q="jordan sneakers") == []
-    # At 20% target margin a $500 buy (about 52% of the $954 value) is still too cheap to trust...
-    assert run([item(500, title=t, iid="fake")], comps, q="jordan sneakers", min_margin=0.2) == []
+    # At 20% target margin a $400 buy (about 42% of the $954 value) is still too cheap to trust...
+    assert run([item(400, title=t, iid="fake")], comps, q="jordan sneakers", min_margin=0.2) == []
     # ...but $560 (59%) passes, unless the seller is brand new.
     assert run([item(560, title=t, iid="ok")], comps, q="jordan sneakers", min_margin=0.2) == ["ok"]
     assert run([item(560, title=t, iid="new", score=3)], comps, q="jordan sneakers", min_margin=0.2) == []
+
+
+def test_calculated_shipping_is_estimated_not_skipped():
+    comps = [item(p, iid=f"c{i}") for i, p in enumerate([220, 230, 225, 240, 235, 228] * 3)]
+    listing = item(60, iid="calc")
+    listing["shippingOptions"] = [{"shippingCostType": "CALCULATED"}]
+    deals = Scanner(FakeClient([listing], comps), S()).scan(q="sony")
+    assert [d.item_id for d in deals] == ["calc"]
+    assert deals[0].buy_cost == 60 + 15 and "shipping estimated" in deals[0].risk
+
+
+def test_figures_from_overseas_dropped():
+    t = "Figma 624 Elden Ring White Wolf War Ghost Action Figure"
+    comps = [item(p, title=t, iid=f"c{i}") for i, p in enumerate([200, 210, 205, 215] * 5)]
+    listing = item(90, title=t, iid="fig")
+    listing["itemLocation"] = {"country": "CN"}
+    assert run([listing], comps, q="figure") == []
+    listing["itemLocation"] = {"country": "US"}
+    assert run([listing], comps, q="figure") == ["fig"]
+
+
+def test_one_of_a_kind_items_skipped():
+    t = "ANTIQUE TLINGIT INDIAN ALASKA RATTLE TOP BASKET"
+    comps = [item(1200, title=t, iid=f"c{i}") for i in range(20)]
+    assert run([item(400, title=t, iid="a")], comps) == []
+
+
+def test_wide_comps_valued_at_low_end():
+    mv = market_value([100, 120, 150, 200, 260, 300, 340, 400], "sold", wide_spread=0.5)
+    assert mv.basis == "low end" and mv.value < 200
