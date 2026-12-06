@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any, Iterator
 
 from .config import Settings
@@ -20,6 +21,12 @@ class Scanner:
         self.s = settings
         self._cache: dict[tuple[str, str], MarketValue | None] = {}
         self.skipped: dict[str, int] = {}
+        self.budget: int | None = None  # stop once the client has made this many API calls
+        self.last_listings: list[dict[str, Any]] = []
+        self.spelling_fix: tuple[str, str] | None = None  # (typo, correct) while scanning a misspelling
+
+    def out_of_budget(self) -> bool:
+        return self.budget is not None and self.c.calls >= self.budget
 
     def _skip(self, reason: str) -> None:
         self.skipped[reason] = self.skipped.get(reason, 0) + 1
@@ -54,6 +61,9 @@ class Scanner:
         models = sorted(model_tokens(title))
         if models:
             cq = " ".join(models[:2] + [w for w in cq.split() if w not in models])[:100]
+        if self.spelling_fix:
+            typo, correct = self.spelling_fix
+            cq = re.sub(rf"\b{re.escape(typo)}\b", correct, cq)
         cond = item.get("conditionId", "")
         key = (epid or cq, cond)
         if key in self._cache:
@@ -101,8 +111,12 @@ class Scanner:
              max_price: float = 500, pages: int = 1) -> list[Deal]:
         deals: list[Deal] = []
         seen = 0
+        self.last_listings = []
         for item in self.candidates(q, category_ids, min_price, max_price, pages):
+            if self.out_of_budget():
+                break
             seen += 1
+            self.last_listings.append(item)
             title = item.get("title", "")
             if is_excluded(title, self.s.excluded_terms):
                 self._skip("excluded wording"); continue

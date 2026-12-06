@@ -1,3 +1,4 @@
+# Optional: only used with --seeds seeds.txt. The default run picks targets automatically.
 # One search per line. The scanner checks the newest Buy It Now listings for each.
 # Broad, high-volume resale terms across categories; edit freely.
 nintendo switch

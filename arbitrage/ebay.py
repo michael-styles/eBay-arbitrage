@@ -19,6 +19,7 @@ class EbayClient:
         self.http = session or requests.Session()
         self._tokens: dict[str, tuple[str, float]] = {}
         self.insights_available: bool | None = None  # unknown until first try
+        self.calls = 0  # API calls made this run (Browse quota is 5,000/day by default)
 
     # ---- auth -------------------------------------------------------------
     def _token(self, scope: str) -> str:
@@ -43,6 +44,7 @@ class EbayClient:
             "X-EBAY-C-MARKETPLACE-ID": self.s.marketplace,
         }
         for attempt in range(4):
+            self.calls += 1
             resp = self.http.get(f"{self.s.api_base}{path}", headers=headers, params=params, timeout=30)
             if resp.status_code == 429 or resp.status_code >= 500:
                 time.sleep(2 ** attempt)
@@ -98,3 +100,13 @@ class EbayClient:
         resp.raise_for_status()
         self.insights_available = True
         return resp.json().get("itemSales", [])
+
+    # ---- Taxonomy API -----------------------------------------------------
+    def category_tree(self) -> dict[str, Any]:
+        resp = self._get("/commerce/taxonomy/v1/get_default_category_tree_id",
+                         {"marketplace_id": self.s.marketplace})
+        resp.raise_for_status()
+        tree_id = resp.json()["categoryTreeId"]
+        resp = self._get(f"/commerce/taxonomy/v1/category_tree/{tree_id}", {})
+        resp.raise_for_status()
+        return resp.json()

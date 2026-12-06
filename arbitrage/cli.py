@@ -9,17 +9,23 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from . import discovery
 from .config import load_settings
 from .ebay import EbayClient
 from .scanner import Scanner
 
-DEFAULT_SEEDS = Path(__file__).resolve().parent.parent / "seeds.txt"
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Find eBay listings priced well below resale value.")
-    p.add_argument("-q", "--query", action="append", help="Search term (repeatable). Default: seeds.txt")
-    p.add_argument("--seeds", type=Path, default=DEFAULT_SEEDS, help="File with one search term per line")
+    p.add_argument("-q", "--query", action="append",
+                   help="Search term (repeatable). Default: pick targets automatically")
+    p.add_argument("--seeds", type=Path, help="File with one search term per line (e.g. seeds.txt)")
+    p.add_argument("--targets", type=int, default=40, help="Automatic mode: categories/products to scan")
+    p.add_argument("--budget", type=int, default=1500,
+                   help="Stop after this many eBay API calls (Browse default quota: 5,000/day)")
+    p.add_argument("--state", type=Path, default=Path("state.json"),
+                   help="Where automatic mode remembers what has paid off")
     p.add_argument("-c", "--category", help="eBay category id(s), comma separated")
     p.add_argument("--min-price", type=float, default=10)
     p.add_argument("--max-price", type=float, default=500)
@@ -34,24 +40,51 @@ def main(argv: list[str] | None = None) -> int:
     if a.min_margin is not None:
         s.min_margin = a.min_margin
 
-    if a.query:
-        queries = a.query
-    elif a.category:
-        queries = [None]
-    else:
-        queries = [l.strip() for l in a.seeds.read_text().splitlines() if l.strip() and not l.startswith("#")]
-
     client = EbayClient(s)
     scanner = Scanner(client, s)
+    scanner.budget = a.budget
     deals = {}
-    for q in queries:
-        print(f"Scanning: {q or 'category ' + a.category}", file=sys.stderr)
+
+    def run(label, q=None, cat=None):
+        print(f"Scanning: {label}", file=sys.stderr)
         try:
-            for d in scanner.scan(q=q, category_ids=a.category, min_price=a.min_price,
-                                  max_price=a.max_price, pages=a.pages):
-                deals[d.item_id] = d
+            found = scanner.scan(q=q, category_ids=cat, min_price=a.min_price,
+                                 max_price=a.max_price, pages=a.pages)
         except Exception as e:  # keep going on one bad search
             print(f"  error: {e}", file=sys.stderr)
+            return None
+        for d in found:
+            deals[d.item_id] = d
+        return found
+
+    manual = a.query or (a.seeds and [l.strip() for l in a.seeds.read_text().splitlines()
+                                      if l.strip() and not l.startswith("#")])
+    if manual or a.category:
+        for q in manual or [None]:
+            if scanner.out_of_budget():
+                break
+            run(q or f"category {a.category}", q=q, cat=a.category)
+    else:
+        state = discovery.load_state(a.state)
+        discovery.refresh_categories(client, state)
+        for t in discovery.plan(state, a.targets):
+            if scanner.out_of_budget():
+                print("API call budget reached; stopping.", file=sys.stderr)
+                break
+            if t.kind == "category":
+                found = run(t.label, cat=t.value)
+            elif t.kind == "misspelling":
+                scanner.spelling_fix = (t.value, t.correct)
+                found = run(f"{t.label}: {t.value}", q=t.value)
+                scanner.spelling_fix = None
+            else:
+                found = run(t.label, q=t.value)
+            if found is not None:
+                discovery.record(state, t, found)
+                discovery.learn_popular(state, scanner.last_listings)
+            discovery.save_state(a.state, state)
+        known = sum(1 for k in state["targets"] if k.startswith("product:"))
+        print(f"Learned {known} products to watch; state saved to {a.state}", file=sys.stderr)
 
     if client.insights_available is False:
         print("Note: no Marketplace Insights access, so values come from active listings (less accurate).",
@@ -66,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         for d in rows:
             w.writerow(dataclasses.asdict(d))
 
-    print(f"\n{len(rows)} deals at {s.min_margin:.0%}+ margin -> {out}")
+    print(f"\n{len(rows)} deals at {s.min_margin:.0%}+ margin -> {out}  ({client.calls} API calls)")
     if scanner.skipped:
         print("Skipped: " + ", ".join(f"{n} {r}" for r, n in sorted(scanner.skipped.items(), key=lambda x: -x[1])))
     for d in rows[:20]:

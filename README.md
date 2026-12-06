@@ -5,8 +5,17 @@ fees and shipping. Default target: 30%+ margin.
 
 ## How it works
 
-1. **Find listings**: searches the newest Buy It Now listings (eBay Browse API) for each term in
-   `seeds.txt`, or for the terms/categories you pass.
+1. **Decide what to scan** (automatic, no list needed). Each run picks about 40 targets:
+   - **Categories**: every eBay leaf category from the Taxonomy API (minus parts, accessories,
+     Motors, tickets, gift cards), scanning each one's newest Buy It Now listings.
+   - **Products**: models that produced deals before, plus models that show up many times in new
+     listings (lots of listings means lots of buyers).
+   - **Misspellings**: typos of brands that produced deals (e.g. "milwakee"), since misspelled
+     listings get fewer views. Comps are still looked up under the right spelling.
+
+   Results are kept in `state.json`. Targets that produce deals get scanned more often, untried
+   categories still get a turn, and anything not checked lately comes back around. The more you
+   run it, the better it gets at picking.
 2. **Estimate resale value**: uses recent *sold* prices from the Marketplace Insights API if your
    keys have access (eBay grants it on request). Otherwise uses the median of comparable active
    listings in the same condition, minus 10% because asking prices run above sale prices.
@@ -38,11 +47,17 @@ Your keys stay in `.env`, which git ignores.
 ## Run
 
 ```bash
-python -m arbitrage                       # all terms in seeds.txt
-python -m arbitrage -q "airpods pro" -q "lego 75192" --max-price 300
-python -m arbitrage -c 139971 --pages 3   # a category id, 600 newest listings
+python -m arbitrage                       # automatic: pick categories/products/typos itself
+python -m arbitrage --targets 80 --budget 3000
+python -m arbitrage -q "airpods pro" -q "lego 75192" --max-price 300   # your own searches
+python -m arbitrage --seeds seeds.txt     # a list of your own searches
+python -m arbitrage -c 139971 --pages 3   # one category id, 600 newest listings
 python -m arbitrage --min-margin 0.4 -v
 ```
+
+`--budget` stops the run after that many API calls (default 1,500). eBay's Browse API allows
+5,000 calls a day by default, so about three default runs a day fit. Running it every few hours
+catches new listings before other buyers do.
 
 Results print to the screen and save to `deals-<time>.csv`, with a count of what was skipped and
 why. The `risk` column notes deals worth a closer look (hyped brand, few comps).
