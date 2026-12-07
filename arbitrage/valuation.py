@@ -84,18 +84,32 @@ def is_accessory(title: str, query: str | None, terms: Iterable[str]) -> bool:
     return False
 
 
-def model_tokens(title: str) -> set[str]:
-    """Model numbers, SKUs and specs: tokens that mix letters and digits, or long digit runs.
+# Measurements that describe size or quantity, not which model it is.
+_UNIT = re.compile(r"^\d+(\.\d+)?(l|ml|oz|in|inch|ft|lb|lbs|v|w|mah|ah|cm|m|g|kg|pcs|pc|pk|ct|x|qt|gal|"
+                   r"cent|k|mph|hz|a|ga|awg|yd|ea)$")
+_YEAR = re.compile(r"^(19|20)\d\d$")
+_FRACTION = re.compile(r"^\d+([\-/]\d+)*(/\d+)$|^\d+(\.\d+)?$")
 
-    e.g. DM7866-001, gtx1650, 85mm, f/1.4, v10, 408452-400, 75192.
+
+def model_tokens(title: str) -> set[str]:
+    """Model numbers and SKUs: tokens that mix letters and digits, or long digit SKUs.
+
+    e.g. DM7866-001, gtx1650, 85mm, f/1.4, v10, 408452-400, 75192. Not years, sizes like 1-1/4 or
+    10.5, or measurements like 5l and 25.2v.
     """
     toks = re.findall(r"[a-z0-9][a-z0-9\-\./]*[a-z0-9]|[a-z0-9]", title.lower())
     out = set()
     for tok in toks:
-        has_digit = any(c.isdigit() for c in tok)
+        if not any(c.isdigit() for c in tok) or _YEAR.match(tok) or _UNIT.match(tok):
+            continue
         has_alpha = any(c.isalpha() for c in tok)
-        if has_digit and (has_alpha or len(tok) >= 4 or "-" in tok):
-            out.add(tok)
+        digits = sum(c.isdigit() for c in tok)
+        if has_alpha and len(tok) >= 2:
+            out.add(tok)  # gtx1650, 85mm, v10, ml562g75
+        elif "-" in tok and digits >= 6 and not _FRACTION.match(tok):
+            out.add(tok)  # dm7866-001 style SKUs, 408452-400
+        elif tok.isdigit() and len(tok) >= 5:
+            out.add(tok)  # 75192 (LEGO set numbers and the like)
     return out
 
 

@@ -153,3 +153,21 @@ def test_quota_stops_scan_and_keeps_deals():
     sc = Scanner(Quota(listings, comps), S())
     assert [d.item_id for d in sc.scan(q="x")] == ["first"]
     assert sc.quota_hit and sc.out_of_budget()
+
+
+def test_short_comp_search_retries_broader():
+    t = "Sony WH-1000XM4 Wireless Noise Canceling Headphones Black"
+    comps = [item(p, title=t, iid=f"c{i}") for i, p in enumerate([220, 230, 225, 240] * 4)]
+
+    class Picky(FakeClient):
+        queries = []
+
+        def search_active(self, q=None, **k):
+            if k.get("sort") is None:
+                self.queries.append(q)
+                return comps[:2] if len(q.split()) > 2 else comps
+            return super().search_active(q=q, **k)
+
+    c = Picky([item(70, title=t, iid="d")], comps)
+    assert [d.item_id for d in Scanner(c, S()).scan(q="sony")] == ["d"]
+    assert len(c.queries) == 2 and c.queries[1] == "wh-1000xm4"

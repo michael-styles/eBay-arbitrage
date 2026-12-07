@@ -2,10 +2,11 @@ name: Scan eBay
 
 on:
   schedule:
-    # Three runs a day (times are UTC): about 8 AM, 2 PM and 8 PM US Eastern.
-    - cron: "0 13 * * *"
-    - cron: "0 19 * * *"
-    - cron: "0 1 * * *"
+    # Three runs a day (times are UTC): about 8 AM, 2 PM and 8 PM US Eastern. Off the hour on
+    # purpose: GitHub delays or drops scheduled runs most often at :00, when everyone's run.
+    - cron: "23 12 * * *"
+    - cron: "23 18 * * *"
+    - cron: "23 0 * * *"
   workflow_dispatch: {}  # adds a "Run workflow" button for manual runs
 
 permissions:

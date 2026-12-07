@@ -93,6 +93,12 @@ class Scanner:
             comps = self.c.search_active(q=None if epid else cq, epid=epid, category_ids=cat,
                                          filters=filters, limit=100)
             prices = [total_price(x) for x in comps if self._comp_ok(item, x, query)]
+            broad = " ".join(models[:2]) if models else comp_query(title, 3)
+            if len(prices) < self.s.min_comps and not epid and broad and broad != cq:
+                # Too specific: eBay needs every word to match. Retry with just the model
+                # number (or the first few words); same_model still guards the matches.
+                comps = self.c.search_active(q=broad, category_ids=cat, filters=filters, limit=100)
+                prices = [total_price(x) for x in comps if self._comp_ok(item, x, query)]
             if len(prices) >= self.s.min_comps:
                 mv = market_value(prices, "active", discount=self.s.active_comp_discount,
                                   wide_spread=self.s.max_comp_spread)
