@@ -1,11 +1,13 @@
-# Latest deals (2026-12-08 23:03 EST)
+# Latest deals (2026-12-09 06:55 EST)
 
-3 deals, 1500 API calls. Full history: `deals_history.csv`.
+5 deals, 1500 API calls. Full history: `deals_history.csv`.
 
 | Profit | Margin | Buy | Resell ~ | Comps | Item | Check |
 |---:|---:|---:|---:|---:|---|---|
-| $170.89 | 50% | $113.82 | $341.56 | 63 active | [LUB32 New Electronic Thermal Overload Relay Quality Assurance Fast Shipping 1PCS](https://www.ebay.com/itm/188644199043?_skw=lub32+1pcs+schneider&hash=item2bec120a83:g:IpEAAeSwzIxqV4rU) |  |
-| $150.44 | 44% | $134.27 | $341.56 | 63 active | [LUB32 New Electronic Thermal Overload Relay Quality Assurance Fast Shipping 1PCS](https://www.ebay.com/itm/227507086707?_skw=lub32+1pcs+schneider&hash=item34f87aa573:g:IfkAAeSw7RNqm8zw) |  |
-| $56.20 | 41% | $51.45 | $136.63 | 7 active | [4PCS 2020 Slot Aluminum Extrusion 1220mm for 3D Printer Parts CNC, Black](https://www.ebay.com/itm/158309113911?_skw=1220mm+4pcs+2020+slot&hash=item24dbf56037:g:x80AAeSw6EJqrmqv) | only 7 comps |
+| $187.98 | 55% | $96.54 | $341.34 | 63 active | [NEW in box SCHNEIDER LUB32 TeSys U Standard Power Base LUB32](https://www.ebay.com/itm/316889421337?_skw=lub32+box+schneider&hash=item49c814d619:g:TnQAAOSwgTRmE7Hj) |  |
+| $173.59 | 51% | $110.93 | $341.34 | 63 active | [NEW in box SCHNEIDER LUB32 TeSys U Standard Power Base LUB32](https://www.ebay.com/itm/389225738348?_skw=lub32+box+schneider&hash=item5a9fa9706c:g:RIgAAOSwXhVl6S8e) |  |
+| $170.70 | 50% | $113.82 | $341.34 | 63 active | [LUB32 New Electronic Thermal Overload Relay Quality Assurance Fast Shipping 1PCS](https://www.ebay.com/itm/188644199043?_skw=lub32+1pcs+schneider&hash=item2bec120a83:g:IpEAAeSwzIxqV4rU) |  |
+| $150.25 | 44% | $134.27 | $341.34 | 63 active | [LUB32 New Electronic Thermal Overload Relay Quality Assurance Fast Shipping 1PCS](https://www.ebay.com/itm/227507086707?_skw=lub32+1pcs+schneider&hash=item34f87aa573:g:IfkAAeSw7RNqm8zw) |  |
+| $17.42 | 31% | $19.99 | $55.34 | 28 active | [PRO SPIN Ping Pong Balls -Orange 3-Star 24 Table Tennis Balls](https://www.ebay.com/itm/267594109399?_skw=3-star+pro-spin+ping+pong&hash=item3e4dda11d7:g:M2wAAeSwb6tpqEaV) |  |
 
-Skipped: 629 too few matching comps, 80 low seller feedback, 60 comps too inconsistent, 40 part or accessory, 38 excluded wording, 2 likely mismatch (under 25% of value)
+Skipped: 782 too few matching comps, 71 comps too inconsistent, 51 excluded wording, 47 part or accessory, 45 low seller feedback
