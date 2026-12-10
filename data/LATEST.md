@@ -1,13 +1,12 @@
-# Latest deals (2026-12-09 06:55 EST)
+# Latest deals (2026-12-09 22:35 EST)
 
-5 deals, 1500 API calls. Full history: `deals_history.csv`.
+4 deals, 1500 API calls. Full history: `deals_history.csv`.
 
 | Profit | Margin | Buy | Resell ~ | Comps | Item | Check |
 |---:|---:|---:|---:|---:|---|---|
-| $187.98 | 55% | $96.54 | $341.34 | 63 active | [NEW in box SCHNEIDER LUB32 TeSys U Standard Power Base LUB32](https://www.ebay.com/itm/316889421337?_skw=lub32+box+schneider&hash=item49c814d619:g:TnQAAOSwgTRmE7Hj) |  |
-| $173.59 | 51% | $110.93 | $341.34 | 63 active | [NEW in box SCHNEIDER LUB32 TeSys U Standard Power Base LUB32](https://www.ebay.com/itm/389225738348?_skw=lub32+box+schneider&hash=item5a9fa9706c:g:RIgAAOSwXhVl6S8e) |  |
-| $170.70 | 50% | $113.82 | $341.34 | 63 active | [LUB32 New Electronic Thermal Overload Relay Quality Assurance Fast Shipping 1PCS](https://www.ebay.com/itm/188644199043?_skw=lub32+1pcs+schneider&hash=item2bec120a83:g:IpEAAeSwzIxqV4rU) |  |
-| $150.25 | 44% | $134.27 | $341.34 | 63 active | [LUB32 New Electronic Thermal Overload Relay Quality Assurance Fast Shipping 1PCS](https://www.ebay.com/itm/227507086707?_skw=lub32+1pcs+schneider&hash=item34f87aa573:g:IfkAAeSw7RNqm8zw) |  |
-| $17.42 | 31% | $19.99 | $55.34 | 28 active | [PRO SPIN Ping Pong Balls -Orange 3-Star 24 Table Tennis Balls](https://www.ebay.com/itm/267594109399?_skw=3-star+pro-spin+ping+pong&hash=item3e4dda11d7:g:M2wAAeSwb6tpqEaV) |  |
+| $74.63 | 39% | $79.00 | $189.85 | 62 active | [New original LUB32 electronic thermal overload relay, fast shipping, free shi](https://www.ebay.com/itm/407278272518?_skw=lub32+electronic+thermal+overload&hash=item5ed3ad4006:g:tNEAAeSwG5NqyN0~) | prices vary, valued at low end |
+| $61.02 | 32% | $92.61 | $189.85 | 62 active | [New original LUB32 electronic thermal overload relay, fast shipping, free shi](https://www.ebay.com/itm/365950845505?_skw=lub32+electronic+thermal+overload&hash=item55345ec241:g:jvgAAeSwLdVpAeLR) | prices vary, valued at low end |
+| $57.09 | 30% | $96.54 | $189.85 | 62 active | [NEW in box SCHNEIDER LUB32 TeSys U Standard Power Base LUB32](https://www.ebay.com/itm/316889421337?_skw=lub32+box+schneider&hash=item49c814d619:g:TnQAAOSwgTRmE7Hj) | prices vary, valued at low end |
+| $22.34 | 33% | $26.25 | $68.27 | 24 active | [1969 GRATEFUL DEAD, MOTHERS, PROCOL HARUM Fillmore East Concert Ad](https://www.ebay.com/itm/117541963723?hash=item1b5e0c07cb:g:M5YAAeSwnN9qZjDb) |  |
 
-Skipped: 782 too few matching comps, 71 comps too inconsistent, 51 excluded wording, 47 part or accessory, 45 low seller feedback
+Skipped: 650 too few matching comps, 91 comps too inconsistent, 89 low seller feedback, 85 excluded wording, 45 part or accessory, 2 likely mismatch (under 25% of value)
