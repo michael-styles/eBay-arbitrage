@@ -1,1 +1,2 @@
-item_id
+item_id,title,url,condition,buy_cost,resale_value,fees,outbound_shipping,profit,margin,roi,comps_used,comp_source,comp_spread,seller,seller_feedback_pct,required_margin,risk
+v1|820461084598|0,"Testo Tachometer Reflector, Self-Adhesive (Pack of 5, 150 mm)",https://www.ebay.com/itm/820461084598?hash=itembf074a9fb6:g:nS4AAeSwSTVrHHJs,New,122.37,361.75,49.6,10.0,179.78,0.497,1.4692,7,active,0.278,select_one,100.0,0.4,only 7 comps
