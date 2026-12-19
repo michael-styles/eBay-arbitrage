@@ -67373,10 +67373,10 @@
    "label": "2-pack 4.5 4in"
   },
   "product:square nema size magnetic": {
-   "scans": 1,
-   "deals": 1,
-   "profit": 146.74,
-   "last": 1796727947.6848145,
+   "scans": 2,
+   "deals": 2,
+   "profit": 254.6,
+   "last": 1797658559.0707293,
    "label": "square nema size magnetic"
   },
   "product:ms132-32 abb motor": {
@@ -70789,10 +70789,11 @@
    "label": "1940s feedsack cotton"
   },
   "product:18x21 feedsack fabric 1940s": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797658614.1579359,
+   "label": "18x21 feedsack fabric 1940s"
   },
   "product:1940s vtg feed": {
    "scans": 0,
@@ -74118,10 +74119,10 @@
    "label": "3d 4pcs hot end"
   },
   "product:1220mm 4pcs 2020 slot": {
-   "scans": 1,
-   "deals": 1,
-   "profit": 56.2,
-   "last": 1796788303.6642377,
+   "scans": 2,
+   "deals": 2,
+   "profit": 112.4,
+   "last": 1797658621.6916509,
    "label": "1220mm 4pcs 2020 slot"
   },
   "product:12mm pcs 3d printer": {
@@ -77259,10 +77260,10 @@
    "label": "65x65cm horse print 100"
   },
   "product:4-pack trailer tire": {
-   "scans": 17,
-   "deals": 34,
-   "profit": 4591.69,
-   "last": 1797632205.199781,
+   "scans": 18,
+   "deals": 36,
+   "profit": 4860.87,
+   "last": 1797658280.237112,
    "label": "4-pack trailer tire"
   },
   "product:4.80x1 4pack 4.80x12": {
@@ -90353,10 +90354,10 @@
    "label": "3d printer flashforge"
   },
   "product:3d creality ender v3": {
-   "scans": 17,
-   "deals": 33,
-   "profit": 2220.96,
-   "last": 1797632162.7613409,
+   "scans": 18,
+   "deals": 36,
+   "profit": 2395.3,
+   "last": 1797658366.2774029,
    "label": "3d creality ender v3"
   },
   "product:0.4mm integrated hotend": {
@@ -90421,10 +90422,10 @@
    "label": "2-pack 4.80-8 trailer"
   },
   "product:6-ply pack trailer tire": {
-   "scans": 1,
-   "deals": 2,
-   "profit": 263.74,
-   "last": 1797632322.9255843,
+   "scans": 2,
+   "deals": 4,
+   "profit": 527.82,
+   "last": 1797658433.3861697,
    "label": "6-ply pack trailer tire"
   },
   "product:20.5x8-10 pack trailer tires": {
@@ -92809,10 +92810,10 @@
    "last": 0
   },
   "product:xbtgt2110 touch screen": {
-   "scans": 11,
-   "deals": 22,
-   "profit": 2223.36,
-   "last": 1797632238.0274506,
+   "scans": 12,
+   "deals": 26,
+   "profit": 2484.77,
+   "last": 1797658311.3425307,
    "label": "xbtgt2110 touch screen"
   },
   "product:zck-d02 1pcs zckd02 shneider": {
@@ -97220,10 +97221,11 @@
    "label": "50c canadian tire coupon"
   },
   "product:10c canadian tire coupon": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797658616.134048,
+   "label": "10c canadian tire coupon"
   },
   "product:25c canadian tire coupon": {
    "scans": 1,
@@ -100942,10 +100944,11 @@
    "label": "10mm car body 20"
   },
   "product:16mm body bolts screw": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797658612.106179,
+   "label": "16mm body bolts screw"
   },
   "product:testo tachometer reflector self-adhesive": {
    "scans": 1,
@@ -106040,10 +106043,10 @@
    "last": 0
   },
   "product:4-pack trailer tires rims": {
-   "scans": 6,
-   "deals": 20,
-   "profit": 2684.22,
-   "last": 1797632093.433036,
+   "scans": 7,
+   "deals": 24,
+   "profit": 3208.9,
+   "last": 1797658221.98843,
    "label": "4-pack trailer tires rims"
   },
   "product:4-pack versatile trailer tire": {
@@ -106079,10 +106082,11 @@
    "label": "typo of creality"
   },
   "misspelling:scneider": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797658704.5997002,
+   "label": "typo of schneider"
   },
   "misspelling:kasae": {
    "scans": 1,
@@ -111811,10 +111815,11 @@
    "label": "m1 vietnam era us bayonet"
   },
   "misspelling:cerality": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797658708.471919,
+   "label": "typo of creality"
   },
   "misspelling:stdio": {
    "scans": 1,
@@ -114260,10 +114265,10 @@
    "last": 0
   },
   "product:xbtgt2110 1pc 100 touch screen": {
-   "scans": 7,
-   "deals": 14,
-   "profit": 1412.33,
-   "last": 1797632207.640151,
+   "scans": 8,
+   "deals": 16,
+   "profit": 1614.39,
+   "last": 1797658282.655516,
    "label": "xbtgt2110 1pc 100 touch screen"
   },
   "product:enochs power 4000 exam": {
@@ -114280,10 +114285,10 @@
    "last": 0
   },
   "product:ritter 104 exam table": {
-   "scans": 9,
-   "deals": 20,
-   "profit": 2071.4,
-   "last": 1797632109.8685594,
+   "scans": 10,
+   "deals": 25,
+   "profit": 2569.8,
+   "last": 1797658238.0787978,
    "label": "ritter 104 exam table"
   },
   "misspelling:crelty": {
@@ -118523,10 +118528,10 @@
    "last": 0
   },
   "category:39731": {
-   "scans": 2,
-   "deals": 3,
-   "profit": 119.12,
-   "last": 1797632758.2744787,
+   "scans": 3,
+   "deals": 4,
+   "profit": 158.0,
+   "last": 1797658897.5853977,
    "label": "Collectibles > Tool Boxes, Chests"
   },
   "category:165584": {
@@ -120273,10 +120278,11 @@
    "label": "typo of annke"
   },
   "misspelling:anke": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797658820.527017,
+   "label": "typo of annke"
   },
   "category:50717": {
    "scans": 0,
@@ -123260,10 +123266,593 @@
    "deals": 0,
    "profit": 0.0,
    "last": 0
+  },
+  "misspelling:fashforge": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "misspelling:ankne": {
+   "scans": 1,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 1797658708.154335,
+   "label": "typo of annke"
+  },
+  "category:181811": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:41416": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:42245": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258343": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:261627": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:179817": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:19656": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:184014": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165282": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165698": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:53258": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:180984": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:261062": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:116494": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:261882": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:164077": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:177795": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:179686": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:179393": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:43616": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:261794": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:183799": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:122771": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:10848": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258110": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258002": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:128308": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:175629": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258855": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:184310": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:168256": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:185259": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:260620": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:1373": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:139971": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:61568": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:185125": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:2597": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:66961": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258516": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:260979": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:262346": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:13601": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:156401": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:2663": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:105052": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:73897": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:164122": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:155351": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:52382": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:43205": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258345": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:1392": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:29440": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:139849": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:167982": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:180992": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:37871": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181054": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:10894": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:19194": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:83902": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:13959": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:38029": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165669": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:48318": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181390": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:259210": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:13610": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:73216": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:261033": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:102955": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:95162": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:57741": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:259189": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:36007": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:123804": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165820": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:54922": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:34017": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:63917": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258424": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:175652": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165488": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:158425": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181864": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:85997": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:13753": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:185239": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165829": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:20663": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:26251": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:46283": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:116495": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "product:xbtgt2110 pcs schneider touch screen": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
   }
  },
  "brands": {
-  "square": 2,
+  "square": 3,
   "schneider": 2,
   "box": 21,
   "pro": 3,
@@ -123274,18 +123863,19 @@
   "max": 1,
   "versatile": 12,
   "all": 1,
-  "creality": 33,
+  "creality": 36,
   "crealty": 2,
   "vietnam": 1,
   "enochs": 1,
   "allen": 1,
-  "ritter": 23,
+  "ritter": 28,
   "flashforge": 2,
   "lancia": 1,
   "annke": 2,
   "stainless": 1,
   "beatless": 1,
   "kennedy": 1,
-  "nos": 2
+  "nos": 3,
+  "pcs": 2
  }
 }
