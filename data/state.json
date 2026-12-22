@@ -70465,10 +70465,10 @@
    "last": 0
   },
   "category:157815": {
-   "scans": 5,
-   "deals": 8,
-   "profit": 207.97,
-   "last": 1797888073.882759,
+   "scans": 6,
+   "deals": 9,
+   "profit": 222.87,
+   "last": 1797901329.5845368,
    "label": "Home & Garden > Electric Fencing"
   },
   "category:28124": {
@@ -70757,10 +70757,11 @@
    "label": "2pack 5.30-12 trailer"
   },
   "product:2-pack trailer tire": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797901085.1355276,
+   "label": "2-pack trailer tire"
   },
   "product:2pack trailer tires": {
    "scans": 1,
@@ -77270,10 +77271,10 @@
    "label": "65x65cm horse print 100"
   },
   "product:4-pack trailer tire": {
-   "scans": 25,
-   "deals": 44,
-   "profit": 6049.25,
-   "last": 1797887744.2140157,
+   "scans": 26,
+   "deals": 45,
+   "profit": 6202.45,
+   "last": 1797900990.821036,
    "label": "4-pack trailer tire"
   },
   "product:4.80x1 4pack 4.80x12": {
@@ -90327,10 +90328,11 @@
    "label": "10mm spur gear 1mod"
   },
   "product:1.5mod spur gear": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797901188.6511786,
+   "label": "1.5mod spur gear"
   },
   "product:10mm htd 3m timing": {
    "scans": 1,
@@ -90368,10 +90370,10 @@
    "label": "3d printer flashforge"
   },
   "product:3d creality ender v3": {
-   "scans": 25,
+   "scans": 26,
    "deals": 45,
    "profit": 2974.39,
-   "last": 1797887706.0122268,
+   "last": 1797900956.1260886,
    "label": "3d creality ender v3"
   },
   "product:0.4mm integrated hotend": {
@@ -90437,10 +90439,10 @@
    "label": "2-pack 4.80-8 trailer"
   },
   "product:6-ply pack trailer tire": {
-   "scans": 9,
-   "deals": 18,
-   "profit": 2364.34,
-   "last": 1797887643.6678321,
+   "scans": 10,
+   "deals": 20,
+   "profit": 2628.42,
+   "last": 1797900894.460867,
    "label": "6-ply pack trailer tire"
   },
   "product:20.5x8-10 pack trailer tires": {
@@ -92827,10 +92829,10 @@
    "last": 0
   },
   "product:xbtgt2110 touch screen": {
-   "scans": 19,
-   "deals": 55,
-   "profit": 4397.74,
-   "last": 1797887559.242596,
+   "scans": 20,
+   "deals": 60,
+   "profit": 4749.33,
+   "last": 1797900815.153735,
    "label": "xbtgt2110 touch screen"
   },
   "product:zck-d02 1pcs zckd02 shneider": {
@@ -106064,10 +106066,10 @@
    "last": 0
   },
   "product:4-pack trailer tires rims": {
-   "scans": 14,
-   "deals": 46,
-   "profit": 6185.86,
-   "last": 1797887526.0086076,
+   "scans": 15,
+   "deals": 49,
+   "profit": 6594.58,
+   "last": 1797900783.2952635,
    "label": "4-pack trailer tires rims"
   },
   "product:4-pack versatile trailer tire": {
@@ -106084,10 +106086,10 @@
    "label": "8x10 all that jazz ben"
   },
   "product:3d creality filament runout sensor": {
-   "scans": 7,
+   "scans": 8,
    "deals": 9,
    "profit": 579.09,
-   "last": 1797887755.5284874,
+   "last": 1797901000.8619306,
    "label": "3d creality filament runout sensor"
   },
   "misspelling:crelaity": {
@@ -106125,10 +106127,11 @@
    "label": "typo of versatile"
   },
   "misspelling:veratile": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797901195.2035658,
+   "label": "typo of versatile"
   },
   "category:165484": {
    "scans": 0,
@@ -114293,10 +114296,10 @@
    "last": 0
   },
   "product:xbtgt2110 1pc 100 touch screen": {
-   "scans": 15,
-   "deals": 31,
-   "profit": 3111.91,
-   "last": 1797887559.649652,
+   "scans": 16,
+   "deals": 34,
+   "profit": 3404.15,
+   "last": 1797900815.5681887,
    "label": "xbtgt2110 1pc 100 touch screen"
   },
   "product:enochs power 4000 exam": {
@@ -114307,16 +114310,17 @@
    "label": "enochs power 4000 exam"
   },
   "product:allen medical systems surgical": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797901093.0194352,
+   "label": "allen medical systems surgical"
   },
   "product:ritter 104 exam table": {
-   "scans": 17,
-   "deals": 63,
-   "profit": 6639.55,
-   "last": 1797887442.3015096,
+   "scans": 18,
+   "deals": 68,
+   "profit": 7137.95,
+   "last": 1797900701.8288126,
    "label": "ritter 104 exam table"
   },
   "misspelling:crelty": {
@@ -116602,10 +116606,11 @@
    "last": 0
   },
   "misspelling:flashfroge": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797901189.0747836,
+   "label": "typo of flashforge"
   },
   "misspelling:flshforge": {
    "scans": 1,
@@ -119485,10 +119490,11 @@
    "last": 0
   },
   "category:184131": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1797901479.247437,
+   "label": "Business & Industrial > Gate Valves"
   },
   "category:48815": {
    "scans": 0,
@@ -123889,10 +123895,10 @@
    "last": 0
   },
   "product:xbtgt2110 pcs schneider touch screen": {
-   "scans": 3,
-   "deals": 6,
-   "profit": 178.05,
-   "last": 1797887644.0979154,
+   "scans": 4,
+   "deals": 8,
+   "profit": 237.4,
+   "last": 1797900894.9376645,
    "label": "xbtgt2110 pcs schneider touch screen"
   },
   "category:70089": {
@@ -127932,6 +127938,459 @@
    "deals": 0,
    "profit": 0.0,
    "last": 0
+  },
+  "misspelling:polwire": {
+   "scans": 1,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 1797901195.5502532,
+   "label": "typo of polywire"
+  },
+  "misspelling:ploywire": {
+   "scans": 1,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 1797901195.8803318,
+   "label": "typo of polywire"
+  },
+  "misspelling:midmrk": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "misspelling:eelctric": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "misspelling:etra": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "misspelling:etxra": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181960": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:3383": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:180977": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:73335": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:10896": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:36016": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:67880": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:157777": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:184533": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:159057": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181682": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258275": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258403": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:35884": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:156977": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:182927": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:259681": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:134594": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:86948": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:182167": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:86728": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:260296": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:112541": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:185201": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:183168": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:56965": {
+   "scans": 1,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 1797901396.0243344,
+   "label": "Business & Industrial > Crimpers"
+  },
+  "category:38176": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:16224": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:257881": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:971": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:33875": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:160919": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181691": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:127418": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:14047": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:184157": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:163972": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:3869": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:146403": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:13575": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:66884": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:164057": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:157016": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:105069": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:1329": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165831": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258317": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:182142": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:259206": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:177757": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:38037": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:149972": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:39667": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:116848": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181972": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:63942": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:60289": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:158919": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:36037": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:47172": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:152942": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:41102": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:20772": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165834": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:122791": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165711": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258507": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:184107": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:165543": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
   }
  },
  "brands": {
@@ -127951,7 +128410,7 @@
   "vietnam": 1,
   "enochs": 1,
   "allen": 1,
-  "ritter": 63,
+  "ritter": 68,
   "flashforge": 2,
   "lancia": 1,
   "annke": 2,
@@ -127959,13 +128418,13 @@
   "beatless": 1,
   "kennedy": 1,
   "nos": 4,
-  "pcs": 22,
+  "pcs": 26,
   "midmark": 3,
   "nintendo": 1,
   "madonna": 1,
   "crislu": 1,
   "electric": 2,
-  "polywire": 4,
+  "polywire": 5,
   "extra": 2
  }
 }
