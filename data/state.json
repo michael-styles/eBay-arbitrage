@@ -63426,10 +63426,11 @@
    "last": 0
   },
   "category:106256": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1798529942.5015287,
+   "label": "Health & Beauty > Makeup Mirrors"
   },
   "category:35958": {
    "scans": 0,
@@ -74480,10 +74481,10 @@
    "last": 0
   },
   "category:185252": {
-   "scans": 17,
-   "deals": 204,
-   "profit": 2609.16,
-   "last": 1798510299.543812,
+   "scans": 18,
+   "deals": 216,
+   "profit": 2762.64,
+   "last": 1798529675.23093,
    "label": "Business & Industrial > Wax Heaters"
   },
   "category:111543": {
@@ -90445,10 +90446,10 @@
    "label": "2-pack 4.80-8 trailer"
   },
   "product:6-ply pack trailer tire": {
-   "scans": 31,
+   "scans": 32,
    "deals": 70,
    "profit": 8481.27,
-   "last": 1798509920.021319,
+   "last": 1798529492.6146348,
    "label": "6-ply pack trailer tire"
   },
   "product:20.5x8-10 pack trailer tires": {
@@ -92839,10 +92840,10 @@
    "label": "xbtgt2110 1pcs xbtot2110"
   },
   "product:xbtgt2110 touch screen": {
-   "scans": 41,
-   "deals": 165,
-   "profit": 12146.49,
-   "last": 1798509751.3454769,
+   "scans": 42,
+   "deals": 170,
+   "profit": 12506.08,
+   "last": 1798529331.6824732,
    "label": "xbtgt2110 touch screen"
   },
   "product:zck-d02 1pcs zckd02 shneider": {
@@ -102695,10 +102696,10 @@
    "label": "kasane teto fuwapuchi plush"
   },
   "product:max mara women pink": {
-   "scans": 18,
-   "deals": 33,
-   "profit": 5366.94,
-   "last": 1798510051.3204875,
+   "scans": 19,
+   "deals": 34,
+   "profit": 5477.86,
+   "last": 1798529620.750011,
    "label": "max mara women pink"
   },
   "misspelling:tseto": {
@@ -106085,10 +106086,10 @@
    "last": 0
   },
   "product:4-pack trailer tires rims": {
-   "scans": 36,
-   "deals": 113,
-   "profit": 15261.22,
-   "last": 1798509829.9621987,
+   "scans": 37,
+   "deals": 116,
+   "profit": 15667.22,
+   "last": 1798529405.9497905,
    "label": "4-pack trailer tires rims"
   },
   "product:4-pack versatile trailer tire": {
@@ -106112,10 +106113,11 @@
    "label": "3d creality filament runout sensor"
   },
   "misspelling:crelaity": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1798529632.676923,
+   "label": "typo of creality"
   },
   "misspelling:crality": {
    "scans": 1,
@@ -109284,10 +109286,11 @@
    "last": 0
   },
   "category:260672": {
-   "scans": 0,
-   "deals": 0,
-   "profit": 0.0,
-   "last": 0
+   "scans": 1,
+   "deals": 1,
+   "profit": 270.04,
+   "last": 1798529875.8913836,
+   "label": "Sporting Goods > Winter Sports Training Aids"
   },
   "category:686": {
    "scans": 0,
@@ -114319,10 +114322,10 @@
    "last": 0
   },
   "product:xbtgt2110 1pc 100 touch screen": {
-   "scans": 37,
-   "deals": 97,
-   "profit": 9529.28,
-   "last": 1798509831.182552,
+   "scans": 38,
+   "deals": 100,
+   "profit": 9826.31,
+   "last": 1798529408.6074395,
    "label": "xbtgt2110 1pc 100 touch screen"
   },
   "product:enochs power 4000 exam": {
@@ -114340,10 +114343,10 @@
    "label": "allen medical systems surgical"
   },
   "product:ritter 104 exam table": {
-   "scans": 39,
-   "deals": 159,
-   "profit": 16598.78,
-   "last": 1798509714.2692952,
+   "scans": 40,
+   "deals": 164,
+   "profit": 17174.93,
+   "last": 1798529298.5603278,
    "label": "ritter 104 exam table"
   },
   "misspelling:crelty": {
@@ -119090,10 +119093,10 @@
    "last": 0
   },
   "category:258653": {
-   "scans": 15,
-   "deals": 57,
-   "profit": 6107.19,
-   "last": 1798510406.9662342,
+   "scans": 16,
+   "deals": 62,
+   "profit": 6754.7,
+   "last": 1798529789.2810557,
    "label": "Business & Industrial > Restaurant Dining Chairs"
   },
   "category:179355": {
@@ -119445,10 +119448,10 @@
    "last": 0
   },
   "product:4-pack trailer tire rim": {
-   "scans": 18,
-   "deals": 54,
-   "profit": 7320.6,
-   "last": 1798509830.766473,
+   "scans": 19,
+   "deals": 57,
+   "profit": 7726.6,
+   "last": 1798529408.2509718,
    "label": "4-pack trailer tire rim"
   },
   "misspelling:vesatile": {
@@ -122704,10 +122707,10 @@
    "last": 0
   },
   "product:kennedy model 520 machinist": {
-   "scans": 9,
-   "deals": 18,
-   "profit": 1252.06,
-   "last": 1798509928.7124925,
+   "scans": 10,
+   "deals": 20,
+   "profit": 1388.66,
+   "last": 1798529501.5672948,
    "label": "kennedy model 520 machinist"
   },
   "product:nos kennedy toolbox corner": {
@@ -123926,10 +123929,10 @@
    "last": 0
   },
   "product:xbtgt2110 pcs schneider touch screen": {
-   "scans": 25,
-   "deals": 50,
-   "profit": 1509.43,
-   "last": 1798509929.2367067,
+   "scans": 26,
+   "deals": 52,
+   "profit": 1571.99,
+   "last": 1798529493.0273657,
    "label": "xbtgt2110 pcs schneider touch screen"
   },
   "category:70089": {
@@ -129257,10 +129260,10 @@
    "last": 0
   },
   "product:remington typewriter quiet riter": {
-   "scans": 7,
-   "deals": 95,
-   "profit": 5879.19,
-   "last": 1798509697.305867,
+   "scans": 8,
+   "deals": 109,
+   "profit": 6697.79,
+   "last": 1798529283.499101,
    "label": "remington typewriter quiet riter"
   },
   "product:remington quiet-riter miracle tab": {
@@ -129270,10 +129273,11 @@
    "last": 0
   },
   "product:remington 1950 rand super-riter": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1798529624.0366883,
+   "label": "remington 1950 rand super-riter"
   },
   "misspelling:versaitle": {
    "scans": 1,
@@ -133472,10 +133476,11 @@
    "last": 0
   },
   "product:remington quiet-riter manual typewriter": {
-   "scans": 0,
-   "deals": 0,
-   "profit": 0.0,
-   "last": 0
+   "scans": 1,
+   "deals": 12,
+   "profit": 721.43,
+   "last": 1798529626.74559,
+   "label": "remington quiet-riter manual typewriter"
   },
   "misspelling:kenndy": {
    "scans": 0,
@@ -133703,10 +133708,11 @@
    "last": 0
   },
   "misspelling:poywire": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1798529627.0296404,
+   "label": "typo of polywire"
   },
   "misspelling:maxmaa": {
    "scans": 0,
@@ -133891,10 +133897,11 @@
    "label": "typo of swivel"
   },
   "misspelling:swiel": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1798529632.4144151,
+   "label": "typo of swivel"
   },
   "misspelling:mamxara": {
    "scans": 0,
@@ -134264,10 +134271,11 @@
    "last": 0
   },
   "misspelling:siwvel": {
-   "scans": 0,
+   "scans": 1,
    "deals": 0,
    "profit": 0.0,
-   "last": 0
+   "last": 1798529635.8041873,
+   "label": "typo of swivel"
   },
   "misspelling:swievl": {
    "scans": 0,
@@ -134436,6 +134444,108 @@
    "deals": 0,
    "profit": 0.0,
    "last": 0
+  },
+  "category:183499": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:259687": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181294": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:156262": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:20185": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:2012": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:98035": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:71489": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:183967": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:258655": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:57111": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:181261": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:19207": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:60309": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:56090": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "category:183257": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
+  },
+  "product:std skates starlight lite": {
+   "scans": 0,
+   "deals": 0,
+   "profit": 0.0,
+   "last": 0
   }
  },
  "brands": {
@@ -134447,7 +134557,7 @@
   "testo": 3,
   "studio": 2,
   "kasane": 6,
-  "max": 11,
+  "max": 12,
   "versatile": 12,
   "all": 2,
   "creality": 56,
@@ -134455,15 +134565,15 @@
   "vietnam": 1,
   "enochs": 1,
   "allen": 1,
-  "ritter": 158,
+  "ritter": 163,
   "flashforge": 2,
   "lancia": 1,
   "annke": 2,
   "stainless": 1,
   "beatless": 1,
-  "kennedy": 19,
+  "kennedy": 21,
   "nos": 4,
-  "pcs": 110,
+  "pcs": 114,
   "midmark": 4,
   "nintendo": 1,
   "madonna": 1,
@@ -134472,23 +134582,24 @@
   "polywire": 10,
   "extra": 2,
   "bread": 1,
-  "remington": 61,
+  "remington": 71,
   "weekend": 28,
   "marina": 4,
   "my": 2,
   "popcorn": 8,
   "pizza": 2,
-  "dental": 204,
+  "dental": 216,
   "black": 15,
-  "chairs": 22,
-  "flash": 13,
-  "swivel": 6,
+  "chairs": 23,
+  "flash": 15,
+  "swivel": 7,
   "maxmara": 5,
   "falark": 1,
-  "vtg": 7,
+  "vtg": 9,
   "tayo": 2,
   "typewriter": 1,
-  "aluminum": 2,
-  "balck": 1
+  "aluminum": 3,
+  "balck": 1,
+  "std": 1
  }
 }
