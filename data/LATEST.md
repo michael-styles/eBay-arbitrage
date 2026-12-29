@@ -1,17 +1,16 @@
-# Latest deals (2026-12-28 17:57 EST)
+# Latest deals (2026-12-28 21:13 EST)
 
-51 deals, 1500 API calls. Full history: `deals_history.csv`.
+54 deals, 1500 API calls. Full history: `deals_history.csv`.
 
 | Profit | Margin | Buy | Resell ~ | Comps | Item | Check |
 |---:|---:|---:|---:|---:|---|---|
-| $190.24 | 52% | $116.76 | $367.36 | 10 active | [Flash Furniture Black Metal Stack Chair w/ Brown Rattan Seat - Set of 2](https://www.ebay.com/itm/189046183749?hash=item2c0407d745:g:kX4AAeSw3ohrLB34) | only 10 comps; shipping estimated at $15 |
 | $181.78 | 47% | $139.64 | $384.05 | 6 active | [Aluminum Slat Back Stack Chair for Indoor or Outdoor Use, Holds up to 400 lb](https://www.ebay.com/itm/147737588529?hash=item2265d8b331:g:oVAAAeSw879rKEnE) | only 6 comps |
+| $174.72 | 48% | $127.43 | $361.75 | 7 active | [Testo Tachometer Reflector, Self-Adhesive (Pack of 5, 150 mm)](https://www.ebay.com/itm/820461084598?_skw=testo+tachometer+reflector+self-adhesive&hash=itembf074a9fb6:g:1gUAAeSwHYprMcgv) | only 7 comps |
 | $162.70 | 40% | $177.87 | $406.22 | 33 active | [Flash Furniture Hercules 19.75" x 22" Big & Tall Folding Chair - 4 Each](https://www.ebay.com/itm/800798750496?hash=itemba73533720:g:yWIAAeSwLwlrLB3q) | shipping estimated at $15 |
 | $147.94 | 44% | $132.99 | $337.19 | 9 active | [Black Vinyl Seat Metal Ladder Back Restaurant Chair, 500 lb](https://www.ebay.com/itm/147727743552?hash=item2265427a40:g:zOAAAeSwN~drHsMw) | only 9 comps |
 | $147.76 | 45% | $127.99 | $331.19 | 23 active | [4-Pack Trailer Tires on Rims 4.80-8 5 lug 4.5" PCD Load Range C for Utility/Boat](https://www.ebay.com/itm/377720283789?_skw=4-pack+trailer+tire+rim&hash=item57f1e2228d:g:fAgAAeSwlT9rGmP5) |  |
-| $140.42 | 42% | $139.49 | $336.01 | 7 active | [6-13 ft Aluminum Telescopic Plank Work Scaffold Ladder Platform Board 440 Lbs](https://www.ebay.com/itm/407418854548?hash=item5edc0e5c94:g:uOAAAeSwrhdrF6Hn) | only 7 comps |
-| $135.76 | 43% | $125.99 | $314.99 | 28 active | [🌱4-Pack Trailer Tire and Wheel Assemblies 4.80-8 6 Ply Load Range C 4 Lug on 4"](https://www.ebay.com/itm/860220518910?_skw=6-ply+pack+trailer+tire&hash=itemc8492371fe:g:vwYAAeSwgglrGj80) |  |
-| $135.76 | 43% | $125.99 | $314.99 | 28 active | [🍂4-Pack Trailer Tire and Wheel Assemblies 4.80-8 6 Ply Load Range C 4 Lug on 4"](https://www.ebay.com/itm/366871951850?_skw=6-ply+pack+trailer+tire&hash=item556b45b9ea:g:wrUAAeSwe7BrGkAt) |  |
+| $135.75 | 43% | $125.99 | $314.98 | 27 active | [🌱4-Pack Trailer Tire and Wheel Assemblies 4.80-8 6 Ply Load Range C 4 Lug on 4"](https://www.ebay.com/itm/860220518910?_skw=6-ply+pack+trailer+tire&hash=itemc8492371fe:g:vwYAAeSwgglrGj80) |  |
+| $135.75 | 43% | $125.99 | $314.98 | 27 active | [🍂4-Pack Trailer Tire and Wheel Assemblies 4.80-8 6 Ply Load Range C 4 Lug on 4"](https://www.ebay.com/itm/366871951850?_skw=6-ply+pack+trailer+tire&hash=item556b45b9ea:g:wrUAAeSwe7BrGkAt) |  |
 | $132.87 | 42% | $131.99 | $318.59 | 33 active | [4-Pack Trailer Tire Rim Assembly 4.80-8 480-8 8 Inch Load C 4 Lug White Wheel](https://www.ebay.com/itm/840120510337?_skw=4-pack+trailer+tire+rim&hash=itemc39b15a781:g:W0cAAeSwH6Vq9Xzc) |  |
 | $128.87 | 40% | $135.99 | $318.59 | 33 active | [4-Pack Trailer Tire Rim Assembly 4.80-8 480-8 8 Inch Load C 5 Lug White Wheel](https://www.ebay.com/itm/336895296547?_skw=4-pack+trailer+tire+rim&hash=item4e70864423:g:fKgAAeSwHjVqc~MU) |  |
 | $122.43 | 43% | $116.00 | $288.00 | 63 active | [Ritter 104 Exam Table](https://www.ebay.com/itm/307356301695?_skw=ritter+104+exam+table&hash=item478fdcf97f:g:FzgAAeSwkUhrMZTA) | shipping estimated at $15; prices vary, valued at low end |
@@ -27,33 +26,37 @@
 | $91.68 | 44% | $78.99 | $209.57 | 10 active | [Vintage 1957 Remington Quiet-Riter Miracle Tab Typewriter w/ Case - Works!](https://www.ebay.com/itm/205751408443?_skw=remington+typewriter+quiet+riter&hash=item2fe7bd573b:g:fHYAAeSw39xo2Sqh) | only 10 comps; shipping estimated at $15 |
 | $80.95 | 51% | $44.99 | $157.80 | 13 active | [Remington Quiet-Riter Miracle Tab Typewriter Vintage 1950s Manual, Tan Hard Case](https://www.ebay.com/itm/197952876478?_skw=remington+typewriter+quiet+riter&hash=item2e16e92fbe:g:KSQAAeSwxxBpQXGI) | only 13 comps; shipping estimated at $15 |
 | $78.95 | 42% | $74.25 | $189.35 | 30 active | [Vintage Kennedy Model 520 7 Drawer Machinists Toolbox](https://www.ebay.com/itm/800871556625?_skw=kennedy+model+520+machinist&hash=itemba77aa2611:g:-jcAAeSwUW9q6ecT) | shipping estimated at $15 |
+| $72.78 | 42% | $65.00 | $171.50 | 41 active | [Remington Typewriter Quiet Riter Vintage With Case Needs Work](https://www.ebay.com/itm/168931276692?_skw=riter&hash=item275516b794:g:tfEAAeSwNWprIqy9) | shipping estimated at $15; prices vary, valued at low end |
 | $70.28 | 37% | $84.95 | $191.70 | 42 active | [1957 Remington Quiet-Riter Manual Typewriter Hard Case Working Condition](https://www.ebay.com/itm/227175826915?_skw=remington+typewriter+quiet+riter&hash=item34e4bc05e3:g:DNEAAeSwyF1pRWsU) | shipping estimated at $15 |
+| $69.63 | 33% | $105.00 | $214.16 | 43 active | [Crealty Ender 3 V3](https://www.ebay.com/itm/227571482488?_skw=v3+crealty+ender&hash=item34fc513f78:g:vOsAAeSwQthq03dT) | shipping estimated at $15 |
+| $65.57 | 40% | $63.99 | $161.99 | 31 active | [🍂2 Pack Trailer Tire Wheel Assembly 4.80-8 6-Ply 5 Lugs on 4.5" PCD Silver 8" R](https://www.ebay.com/itm/377678068052?_skw=6-ply+pack+trailer+tire&hash=item57ef5df954:g:HyUAAeSwufNpexRz) |  |
 | $60.12 | 34% | $82.19 | $176.75 | 55 active | [Vintage Remington Quiet-Riter Manual Typewriter Green Keys w/ Case](https://www.ebay.com/itm/147586887947?_skw=remington+typewriter+quiet+riter&hash=item225cdd310b:g:n7EAAeSw8SBqsBQ7) | shipping estimated at $15 |
 | $60.01 | 51% | $30.95 | $117.31 | 32 active | [Remington Quiet Riter Typewriter Part-Type Bar Universal Bar Rocker ](https://www.ebay.com/itm/176414502221?_skw=remington+typewriter+quiet+riter&hash=item29131fad4d:g:76sAAOSw1HpmY82D) | shipping estimated at $15; prices vary, valued at low end |
-| $59.54 | 36% | $71.00 | $163.12 | 15 active | [Remington Quiet-Riter Vintage Portable Noiseless Manual Typewriter](https://www.ebay.com/itm/920073366238?_skw=remington+typewriter+quiet+riter&hash=itemd638a56ade:g:2-kAAeSwQ55q3f~F) | shipping estimated at $15 |
+| $58.48 | 35% | $77.54 | $169.47 | 22 active | [Swivel Bar Stool W/ Footrest Padded Seat](https://www.ebay.com/itm/407296802560?hash=item5ed4c7ff00:g:e1kAAeSwrIFq02OA) |  |
 | $58.25 | 31% | $94.95 | $189.35 | 30 active | [⚫️KENNEDY MODEL 520 7 DRAWER MACHINISTS TOOL BOX FAST SHIPPING](https://www.ebay.com/itm/305656255300?_skw=kennedy+model+520+machinist&hash=item472a885344:g:iI8AAOSw75Jmh0BK) | shipping estimated at $15 |
 | $55.83 | 41% | $51.00 | $135.68 | 51 active | [1950's Remington Quiet-Riter Miracle Tab Portable Manual Typewriter](https://www.ebay.com/itm/137895872262?_skw=remington+typewriter+quiet+riter&hash=item201b3c0706:g:PVQAAeSw6U5q6OSe) | shipping estimated at $15 |
 | $49.54 | 46% | $32.95 | $107.51 | 84 active | [Vtg. Remington Typewriter Quiet Riter Part -Miracle Tab Back Tabulator Bar Cover](https://www.ebay.com/itm/147002219388?_skw=remington+typewriter+quiet+riter&hash=item223a03db7c:g:TSwAAeSwt~xpLgV1) | prices vary, valued at low end |
-| $49.34 | 37% | $55.00 | $132.80 | 88 active | [Chairs](https://www.ebay.com/itm/407434147044?hash=item5edcf7b4e4:g:cUAAAeSwMc9q5vKy) |  |
-| $47.70 | 42% | $40.49 | $114.11 | 9 active | [1955 Remington Quiet-Riter Typewriter Platen Roller w/ Screw - Shore A Tested ](https://www.ebay.com/itm/940143027157?_skw=remington+typewriter+quiet+riter&hash=itemdae4e423d5:g:yncAAeSwi21qyWCp) | only 9 comps; prices vary, valued at low end |
+| $49.37 | 37% | $55.00 | $132.84 | 88 active | [Chairs](https://www.ebay.com/itm/407434147044?hash=item5edcf7b4e4:g:cUAAAeSwMc9q5vKy) |  |
 | $47.54 | 44% | $34.95 | $107.51 | 84 active | [Vtg. Remington Typewriter Quiet Riter Parts Part Miracle Tab Back Paper Support](https://www.ebay.com/itm/147002282231?_skw=remington+typewriter+quiet+riter&hash=item223a04d0f7:g:AjcAAeSwgMBpLhNJ) | prices vary, valued at low end |
+| $44.31 | 40% | $40.49 | $110.19 | 9 active | [1955 Remington Quiet-Riter Typewriter Platen Roller w/ Screw - Shore A Tested ](https://www.ebay.com/itm/940143027157?_skw=remington+typewriter+quiet+riter&hash=itemdae4e423d5:g:yncAAeSwi21qyWCp) | only 9 comps; prices vary, valued at low end |
 | $44.28 | 32% | $65.00 | $138.52 | 42 active | [VINTAGE 50'S REMINGTON QUIET-RITER MIRACLE TAB GREY PORT. MAN. TYPEWRITER W/CASE](https://www.ebay.com/itm/145741245679?_skw=remington+typewriter+quiet+riter&hash=item21eedaecef:g:tdcAAOSwjHNmKEEt) | shipping estimated at $15 |
 | $40.69 | 35% | $50.00 | $117.00 | 62 active | [VTG Remington Rand Quiet-Riter Miracle Tab Typewriter Green Keys  READ!! ](https://www.ebay.com/itm/147229749316?_skw=remington+typewriter+quiet+riter&hash=item224793b044:g:mPcAAeSwAnhpySov) | shipping estimated at $15 |
+| $40.41 | 33% | $54.00 | $121.31 | 34 active | [Vintage Remington 1950’s Rand Super-Riter Typewriter Works.](https://www.ebay.com/itm/198868574280?_skw=riter&hash=item2e4d7da048:g:Of8AAOSw3yFmfvLp) | shipping estimated at $15; prices vary, valued at low end |
 | $40.11 | 30% | $64.99 | $133.68 | 83 active | [Remington Quiet-Riter Miracle Tab Typewriter](https://www.ebay.com/itm/307328359269?_skw=remington+typewriter+quiet+riter&hash=item478e329b65:g:dJwAAeSwoRVrGrmX) | shipping estimated at $15 |
 | $33.73 | 42% | $25.85 | $81.00 | 15 active | [1 PCS New Schneider touch screen glass XBTGT2110](https://www.ebay.com/itm/388472720973?_skw=xbtgt2110+pcs+schneider+touch+screen&hash=item5a72c74e4d:g:q-AAAOSwkD1ms3hI) |  |
 | $28.83 | 36% | $30.75 | $81.00 | 15 active | [1 PCS New Schneider touch screen glass+protective film XBTGT2110](https://www.ebay.com/itm/388472725097?_skw=xbtgt2110+pcs+schneider+touch+screen&hash=item5a72c75e69:g:sG8AAOSwe~Jms3hK) |  |
-| $27.92 | 35% | $30.30 | $79.42 | 80 active | [Tayo Little Bus Heavy Equipment LITTLE MAX, CHRIS, TOTO, FRANK Friction Car Toy](https://www.ebay.com/itm/195311584092?_skw=tayo+little+bus+heavy&hash=item2d797a435c:g:i1IAAOSwYq9jCXTr) | prices vary, valued at low end |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/820492237896?hash=itembf0925fc48:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/820492189105?hash=itembf09253db1:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/840228063935?hash=itemc3a17ecabf:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/138013624280?hash=item202240c7d8:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/138013593970?hash=item2022405172:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/227665837376?hash=item3501f0fd40:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/940174618238?hash=itemdae6c62e7e:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/801048291744?hash=itemba8232e9a0:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/860237609132?hash=itemc84a2838ac:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/287800873496?hash=item430244d218:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/920260047589?hash=itemd643c5f2e5:g:2W0AAOSwQLZd11YO) |  |
-| $12.79 | 32% | $10.95 | $39.51 | 66 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/147731304483?hash=item226578d023:g:2W0AAOSwQLZd11YO) |  |
+| $22.94 | 41% | $14.91 | $55.85 | 10 active | [Balck A/C Compressor Thermal Protection Sensor for Honda CR-V 2.4L 2007-2011](https://www.ebay.com/itm/840252452574?_skw=balck&hash=itemc3a2f2eede:g:ySoAAeSw-qhrMD6H) | only 10 comps; prices vary, valued at low end |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/820492237896?hash=itembf0925fc48:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/820492189105?hash=itembf09253db1:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/840228063935?hash=itemc3a17ecabf:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/138013624280?hash=item202240c7d8:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/138013593970?hash=item2022405172:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/227665837376?hash=item3501f0fd40:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/940174618238?hash=itemdae6c62e7e:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/801048291744?hash=itemba8232e9a0:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/860237609132?hash=itemc84a2838ac:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/287800873496?hash=item430244d218:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/920260047589?hash=itemd643c5f2e5:g:2W0AAOSwQLZd11YO) |  |
+| $12.79 | 32% | $10.95 | $39.51 | 64 active | [dental Wax Carving Knife Heat Pen for Electric Waxer Machine](https://www.ebay.com/itm/147731304483?hash=item226578d023:g:2W0AAOSwQLZd11YO) |  |
 
-Skipped: 456 too few matching comps, 146 part or accessory, 144 comps too inconsistent, 86 low seller feedback, 22 excluded wording, 10 likely mismatch (under 25% of value)
+Skipped: 444 too few matching comps, 151 part or accessory, 115 comps too inconsistent, 76 low seller feedback, 26 excluded wording, 13 likely mismatch (under 25% of value)
